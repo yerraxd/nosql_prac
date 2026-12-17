@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MongoDB Defense Practice</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #121a2b;
+    --panel-2: #172238;
+    --panel-3: #0e1728;
+    --line: #263650;
+    --text: #e8eef8;
+    --muted: #95a5bf;
+    --blue: #75a7ff;
+    --blue-2: #2d6fe8;
+    --green: #48d6a0;
+    --yellow: #ffc86a;
+    --red: #ff7585;
+    --code: #09111f;
+    --shadow: 0 18px 55px rgba(0,0,0,.22);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(1000px 650px at 85% -10%, #182b4c 0%, transparent 65%), var(--bg);
+    color: var(--text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  button, textarea { font: inherit; }
+  button { cursor: pointer; }
+  .shell { max-width: 1500px; margin: 0 auto; padding: 26px 28px 42px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:26px; }
+  .brand { display:flex; align-items:center; gap:13px; }
+  .brand-mark { width:43px; height:43px; display:grid; place-items:center; border-radius:13px; background:linear-gradient(145deg,#4c91ff,#2454bc); color:white; font-size:22px; box-shadow:0 8px 25px #2d6fe833; }
+  .brand h1 { margin:0; font-size:18px; letter-spacing:-.35px; font-weight:720; }
+  .brand p { margin:3px 0 0; color:var(--muted); font-size:12px; }
+  .top-meta { display:flex; gap:10px; align-items:center; }
+  .pill { border:1px solid var(--line); background:#101a2b; color:#b9c8df; border-radius:100px; padding:8px 12px; font-size:12px; }
+  .pill strong { color:var(--text); font-weight:650; }
+  .timer-pill { display:flex; align-items:center; gap:9px; padding:9px 15px; border-radius:12px; border:1px solid #34517b; background:#12233e; min-width:118px; justify-content:center; }
+  .timer-pill .time { font-size:21px; font-weight:750; font-variant-numeric:tabular-nums; letter-spacing:1px; }
+  .timer-pill .timer-label { color:#9eb5d7; text-transform:uppercase; letter-spacing:1px; font-size:9px; }
+  .timer-pill.warning { border-color:#9a7132; background:#332713; }
+  .timer-pill.danger { border-color:#9e3d4b; background:#391b27; color:#ffd6dc; }
+  .layout { display:grid; grid-template-columns: 310px minmax(0,1fr); gap:22px; align-items:start; }
+  .sidebar { display:flex; flex-direction:column; gap:15px; }
+  .panel { background:linear-gradient(180deg,rgba(23,34,56,.97),rgba(17,26,43,.97)); border:1px solid var(--line); border-radius:17px; box-shadow:var(--shadow); }
+  .panel-inner { padding:18px; }
+  .section-kicker { color:#8fa4c3; font-size:10px; font-weight:750; text-transform:uppercase; letter-spacing:1.25px; margin-bottom:10px; }
+  .collection-name { display:flex; align-items:center; gap:9px; font-size:18px; font-weight:700; letter-spacing:-.3px; }
+  .collection-icon { width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#23395c;font-size:16px; }
+  .collection-count { margin-top:8px; color:var(--muted); font-size:12px; }
+  .sample-label { margin:18px 0 8px; color:#aabbd4; font-size:11px; font-weight:650; }
+  pre.json {
+    white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:12px; border-radius:11px; background:var(--code); border:1px solid #1d2c43;
+    color:#cbd8eb; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:10.5px; line-height:1.55; max-height:220px; overflow:auto;
+  }
+  .data-toggle { width:100%; margin-top:10px; border:1px solid #304565; background:#15243b; color:#bcd0ee; border-radius:10px; padding:9px 11px; font-size:12px; font-weight:600; text-align:left; }
+  .data-toggle:hover { background:#1b2d4b; }
+  .all-data { margin-top:10px; display:none; }
+  .all-data.open { display:block; }
+  .rules { display:grid; gap:12px; }
+  .rule { display:flex; align-items:flex-start; gap:10px; color:#bdc9dc; font-size:12px; line-height:1.45; }
+  .rule .num { flex:0 0 21px;height:21px;display:grid;place-items:center;background:#203653;color:#a9c9ff;border-radius:7px;font-size:10px;font-weight:750; }
+  .muted-note { color:#8496b2; font-size:11px; line-height:1.5; }
+  .main { min-width:0; }
+  .main-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:1px 1px 16px; }
+  .main-head h2 { margin:0; font-size:23px; letter-spacing:-.7px; }
+  .main-head p { margin:6px 0 0; color:var(--muted); font-size:12px; }
+  .progress-wrap { width:190px; flex:0 0 auto; }
+  .progress-meta { display:flex; justify-content:space-between; color:#91a5c2; font-size:10px; margin-bottom:7px; }
+  .progress-track { height:6px; background:#1e2a40; border-radius:20px; overflow:hidden; }
+  .progress-fill { width:0%; height:100%; background:linear-gradient(90deg,#4f90ff,#50d1b0); border-radius:20px; transition:width .2s ease; }
+  .tasks { display:grid; gap:15px; }
+  .task-card { background:linear-gradient(180deg,#152137,#111b2e); border:1px solid var(--line); border-radius:17px; overflow:hidden; box-shadow:var(--shadow); }
+  .task-head { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:15px 18px; border-bottom:1px solid #23334d; }
+  .task-title-wrap { display:flex; align-items:center; gap:12px; min-width:0; }
+  .task-number { width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#233b5f;color:#c6dcff;font-weight:750;font-size:13px; }
+  .task-name { min-width:0; }
+  .task-name strong { display:block; font-size:14px; font-weight:700; }
+  .task-name span { display:block; margin-top:3px; color:#879bb8; font-size:10px; }
+  .difficulty { padding:6px 9px; border-radius:8px; font-size:10px; font-weight:800; letter-spacing:.55px; white-space:nowrap; }
+  .difficulty.easy { color:#62dfb0; background:#143b36; border:1px solid #24584d; }
+  .difficulty.medium { color:#ffd27c; background:#40321a; border:1px solid #6b5124; }
+  .difficulty.hard { color:#ff9aa6; background:#431f2b; border:1px solid #713442; }
+  .task-body { padding:17px 18px 18px; }
+  .prompt { font-size:14px; line-height:1.55; color:#e3ebf8; margin-bottom:13px; }
+  .prompt code { color:#a9cbff; background:#1a2b46; border:1px solid #2a4264; border-radius:5px; padding:1px 5px; font-family:ui-monospace,monospace; font-size:12px; }
+  .editor-label { display:flex;justify-content:space-between;align-items:center;color:#91a5c2;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px; }
+  .editor { width:100%; resize:vertical; min-height:92px; padding:13px 14px; background:#080f1b; color:#d9e7fb; border:1px solid #2a3a55; border-radius:11px; outline:none; font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; tab-size:2; }
+  .editor:focus { border-color:#548ce5; box-shadow:0 0 0 3px #548ce51b; }
+  .editor::placeholder { color:#536783; }
+  .task-actions { display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .btn { border:1px solid transparent; border-radius:9px; padding:9px 13px; font-size:11px; font-weight:700; transition:.15s ease; }
+  .btn.primary { background:#397be8; color:#fff; box-shadow:0 6px 16px #2866d42b; }
+  .btn.primary:hover { background:#4c8cf5; }
+  .btn.secondary { background:#1a2a43; color:#bfd2ee; border-color:#334967; }
+  .btn.secondary:hover { background:#233955; }
+  .btn.ghost { color:#95a7c2; background:transparent; border-color:#2b3c55; }
+  .btn.ghost:hover { background:#1a2940; }
+  .btn:disabled { opacity:.38; cursor:not-allowed; }
+  .status { margin-left:auto; font-size:10px; font-weight:700; color:#8194b1; }
+  .status.correct { color:var(--green); }
+  .status.wrong { color:#ff9aa6; }
+  .output { display:none; margin-top:12px; border:1px solid #293c59; border-radius:11px; overflow:hidden; background:#0a1220; }
+  .output.show { display:block; }
+  .output-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 11px; background:#111f34; border-bottom:1px solid #263852; color:#9eb3d0; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.7px; }
+  .output-head .exec-state { color:#71d8ae; text-transform:none; letter-spacing:0; }
+  .output pre { margin:0; padding:12px; max-height:240px; overflow:auto; color:#c7d8ed; font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .output-foot { border-top:1px solid #1f3048; padding:8px 11px; color:#8296b3; font-size:10px; line-height:1.45; }
+  .feedback { display:none; margin-top:10px; padding:10px 12px; border-radius:9px; font-size:11px; line-height:1.5; }
+  .feedback.show { display:block; }
+  .feedback.good { color:#90ebc9; background:#12352f; border:1px solid #245c4f; }
+  .feedback.bad { color:#ffb0b9; background:#381e29; border:1px solid #67313e; }
+  .feedback.neutral { color:#c5d4e8; background:#1a2b42; border:1px solid #304966; }
+  .welcome { max-width:780px; margin:70px auto; padding:36px; text-align:center; }
+  .welcome-icon { width:64px;height:64px;margin:0 auto 18px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#397fe9,#244e9c);font-size:29px;box-shadow:0 12px 35px #2d6fe833; }
+  .welcome h2 { margin:0; font-size:29px; letter-spacing:-1px; }
+  .welcome > p { max-width:560px;margin:12px auto 23px;color:#a5b4ca;font-size:14px;line-height:1.7; }
+  .welcome-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:25px 0 28px; text-align:left; }
+  .welcome-stat { padding:14px; border:1px solid #2a3b57; background:#111d30; border-radius:12px; }
+  .welcome-stat b { display:block;font-size:20px;color:#dce9ff; }
+  .welcome-stat span { color:#8fa3c0;font-size:10px; }
+  .start-btn { padding:13px 22px; font-size:13px; }
+  .hidden { display:none !important; }
+  .finish-screen { text-align:center; padding:42px 28px; }
+  .finish-screen h2 { margin:0;font-size:27px; }
+  .score { font-size:42px;font-weight:800;letter-spacing:-1px;margin:16px 0 5px;color:#9fc5ff; }
+  .finish-detail { color:#a2b1c8;font-size:13px;line-height:1.6;margin:0 auto 22px;max-width:500px; }
+  .result-list { max-width:540px;margin:22px auto;text-align:left;display:grid;gap:8px; }
+  .result-row { display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #2a3a54;background:#111d30;border-radius:10px;font-size:12px; }
+  .result-row span:last-child { font-weight:750; }
+  .bottom-actions { display:flex;justify-content:center;gap:9px;flex-wrap:wrap; }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translate(-50%,20px); padding:10px 15px; border:1px solid #36547c; background:#172a45; color:#dceaff; border-radius:10px; font-size:12px; opacity:0; pointer-events:none; transition:.2s; box-shadow:var(--shadow); z-index:20; }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
+  .footnote { color:#687c9a;text-align:center;font-size:10px;margin-top:18px; }
+  @media (max-width: 980px) {
+    .layout { grid-template-columns:1fr; }
+    .sidebar { display:grid; grid-template-columns:1fr 1fr; }
+    .welcome { margin:25px auto; }
+  }
+  @media (max-width: 650px) {
+    .shell { padding:16px 12px 30px; }
+    .topbar { align-items:flex-start; }
+    .brand p { display:none; }
+    .top-meta .pill { display:none; }
+    .timer-pill { min-width:100px; padding:7px 10px; }
+    .timer-pill .time { font-size:18px; }
+    .sidebar { display:flex; }
+    .main-head { align-items:flex-start; flex-direction:column; }
+    .progress-wrap { width:100%; }
+    .task-head { padding:12px 13px; }
+    .task-body { padding:13px; }
+    .welcome { padding:25px 17px; }
+    .welcome h2 { font-size:24px; }
+    .welcome-grid { gap:7px; }
+    .welcome-stat { padding:10px; }
+    .welcome-stat b { font-size:17px; }
+    .welcome-stat span { font-size:9px; }
+    .status { width:100%; margin:3px 0 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">⌘</div>
+      <div><h1>MongoDB Defense Practice</h1><p>Assignment №1 · NoSQL Classification</p></div>
+    </div>
+    <div class="top-meta">
+      <div class="pill">Формат: <strong>3 задачи · 6 минут</strong></div>
+      <div class="timer-pill" id="timerPill">
+        <div><div class="timer-label">Осталось</div><div class="time" id="timer">06:00</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel welcome" id="welcomeScreen">
+    <div class="welcome-icon">⌘</div>
+    <div class="section-kicker">Самостоятельная симуляция защиты</div>
+    <h2>Проверь, как справишься за 6 минут</h2>
+    <p>Три короткие задачи: по одной команде на уровень сложности. Вариант случайно выбирается из <b>employees</b>, <b>books</b> или <b>movies</b>. Запросы выполняются на тренировочных данных; изменения между запусками откатываются.</p>
+    <div class="welcome-grid">
+      <div class="welcome-stat"><b>3</b><span>короткие задачи · по одной команде</span></div>
+      <div class="welcome-stat"><b>06:00</b><span>около 2 минут на задачу + запас</span></div>
+      <div class="welcome-stat"><b>CRUD</b><span>поиск · вставка · изменение · удаление</span></div>
+    </div>
+    <button class="btn primary start-btn" id="startBtn">Начать защиту →</button>
+    <div class="footnote">Работает локально в браузере · интернет не требуется</div>
+  </section>
+
+  <section class="layout hidden" id="practiceScreen">
+    <aside class="sidebar">
+      <div class="panel"><div class="panel-inner">
+        <div class="section-kicker">Твой вариант</div>
+        <div class="collection-name"><span class="collection-icon" id="collectionIcon">👥</span><span id="collectionName">employees</span></div>
+        <div class="collection-count" id="collectionCount">10 документов · база defense_practice</div>
+        <div class="sample-label">Пример документа</div>
+        <pre class="json" id="sampleDoc"></pre>
+        <button class="data-toggle" id="toggleData">＋ Показать все документы</button>
+        <div class="all-data" id="allData"><pre class="json" id="allDocs"></pre></div>
+      </div></div>
+      <div class="panel"><div class="panel-inner">
+        <div class="section-kicker">Правила симуляции</div>
+        <div class="rules">
+          <div class="rule"><span class="num">1</span><span>На каждую задачу отправляй одну mongosh-команду. Можно запускать запросы повторно.</span></div>
+          <div class="rule"><span class="num">2</span><span>Кнопка «Выполнить» показывает результат. «Проверить» сравнивает результат с ожидаемым.</span></div>
+          <div class="rule"><span class="num">3</span><span>После каждого запуска данные восстанавливаются к исходному состоянию — как в Telegram-боте.</span></div>
+          <div class="rule"><span class="num">4</span><span>Порядок документов и полей не важен. Границы условий и типы значений важны.</span></div>
+        </div>
+      </div></div>
+      <div class="panel"><div class="panel-inner">
+        <div class="section-kicker">Прогресс</div>
+        <div class="progress-meta"><span>Проверено задач</span><strong id="progressText">0 / 3</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="muted-note" style="margin:12px 0 0">Баллы: easy — 1, medium — 2, hard — 3.</p>
+      </div></div>
+    </aside>
+    <main class="main">
+      <div class="main-head">
+        <div><div class="section-kicker">Практическая часть · A1</div><h2>Выполни три задания</h2><p>Пиши обычный mongosh-код. Коллекция уже выбрана — команду <code>use</code> писать не нужно.</p></div>
+        <div class="progress-wrap"><div class="progress-meta"><span>Текущий результат</span><strong id="scoreText">0 / 6 баллов</strong></div><div class="progress-track"><div class="progress-fill" id="scoreFill"></div></div></div>
+      </div>
+      <div class="tasks" id="tasksContainer"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px;gap:9px;flex-wrap:wrap">
+        <button class="btn ghost" id="newAttemptBtn">↻ Новая попытка</button>
+        <button class="btn primary" id="finishBtn">Завершить защиту</button>
+      </div>
+      <div class="footnote">Ориентир по времени: easy — 45 сек, medium — 1 мин, hard — 2 мин. Остальное время — на чтение, проверку и исправления. Это симулятор учебного подмножества mongosh, не полноценный сервер MongoDB.</div>
+    </main>
+  </section>
+
+  <section class="panel finish-screen hidden" id="finishScreen">
+    <div class="welcome-icon" style="margin-bottom:17px">✓</div>
+    <div class="section-kicker">Попытка завершена</div>
+    <h2 id="finishTitle">Результат защиты</h2>
+    <div class="score" id="finalScore">0 / 6</div>
+    <p class="finish-detail" id="finishDetail"></p>
+    <div class="result-list" id="resultList"></div>
+    <div class="bottom-actions">
+      <button class="btn primary start-btn" id="againBtn">Новая случайная попытка →</button>
+      <button class="btn secondary" id="reviewBtn">Посмотреть задания</button>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const clone = (value) => JSON.parse(JSON.stringify(value));
+  const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+  const deepSort = (value) => {
+    if (Array.isArray(value)) return value.map(deepSort);
+    if (value && typeof value === 'object') {
+      return Object.keys(value).sort().reduce((o, k) => { o[k] = deepSort(value[k]); return o; }, {});
+    }
+    return value;
+  };
+  const stable = (value) => JSON.stringify(deepSort(value));
+  const sameSet = (a, b) => {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    const aa = a.map(stable).sort();
+    const bb = b.map(stable).sort();
+    return aa.every((v, i) => v === bb[i]);
+  };
+
+  const datasets = {
+    employees: [
+      {_id:101,name:'Willy',age:42,privileges:'manager',phone:{personal:'70-111-11-11',work:'71-111-11-11'},favorites:{food:'sushi',artist:'Picasso'}},
+      {_id:102,name:'Bob',age:28,privileges:'admin',phone:{personal:'70-222-22-22',work:'71-222-22-22'},favorites:{food:'pizza',artist:'Monet'}},
+      {_id:103,name:'John',age:35,privileges:'user',phone:{personal:'70-333-33-33',work:'71-333-33-33'},favorites:{food:'sushi',artist:'Dali'}},
+      {_id:104,name:'Assel',age:24,privileges:'user',phone:{personal:'70-444-44-44',work:'71-444-44-44'},favorites:{food:'pasta',artist:'Picasso'}},
+      {_id:105,name:'Dana',age:31,privileges:'manager',phone:{personal:'70-555-55-55',work:'71-555-55-55'},favorites:{food:'sushi',artist:'Monet'}},
+      {_id:106,name:'Ilya',age:22,privileges:'user',phone:{personal:'70-666-66-66',work:'71-666-66-66'},favorites:{food:'pizza',artist:'Van Gogh'}},
+      {_id:107,name:'Amina',age:38,privileges:'analyst',phone:{personal:'70-777-77-77',work:'71-777-77-77'},favorites:{food:'sushi',artist:'Picasso'}},
+      {_id:108,name:'Mark',age:29,privileges:'user',phone:{personal:'70-888-88-88',work:'71-888-88-88'},favorites:{food:'burger',artist:'Monet'}},
+      {_id:109,name:'Sarah',age:33,privileges:'admin',phone:{personal:'70-999-99-99',work:'71-999-99-99'},favorites:{food:'pasta',artist:'Dali'}},
+      {_id:110,name:'Timur',age:26,privileges:'user',phone:{personal:'70-000-00-00',work:'71-000-00-00'},favorites:{food:'sushi',artist:'Van Gogh'}}
+    ],
+    books: [
+      {_id:201,title:'Database Systems',author:{name:'Elmasri',city:'Almaty'},price:5800,stock:12,year:2018,genre:'textbook'},
+      {_id:202,title:'Clean Code',author:{name:'Robert Martin',city:'New York'},price:7200,stock:5,year:2008,genre:'software'},
+      {_id:203,title:'Algorithms',author:{name:'Cormen',city:'Boston'},price:9500,stock:0,year:2009,genre:'textbook'},
+      {_id:204,title:'MongoDB Basics',author:{name:'K. Brown',city:'Almaty'},price:4500,stock:8,year:2022,genre:'database'},
+      {_id:205,title:'The Pragmatic Programmer',author:{name:'Hunt',city:'London'},price:6100,stock:3,year:1999,genre:'software'},
+      {_id:206,title:'Design Patterns',author:{name:'Gamma',city:'Zurich'},price:5200,stock:0,year:1994,genre:'software'},
+      {_id:207,title:'Python Crash Course',author:{name:'Matthes',city:'Almaty'},price:6800,stock:15,year:2019,genre:'programming'},
+      {_id:208,title:'Refactoring',author:{name:'Fowler',city:'London'},price:8800,stock:4,year:2018,genre:'software'},
+      {_id:209,title:'Computer Networks',author:{name:'Tanenbaum',city:'Amsterdam'},price:5300,stock:7,year:2011,genre:'networking'},
+      {_id:210,title:'SQL Performance',author:{name:'J. Smith',city:'Almaty'},price:5900,stock:2,year:2021,genre:'database'}
+    ],
+    movies: [
+      {_id:301,title:'Inception',year:2010,genre:'Sci-Fi',rating:8.8,director:{name:'Christopher Nolan',country:'United Kingdom'}},
+      {_id:302,title:'Interstellar',year:2014,genre:'Sci-Fi',rating:8.7,director:{name:'Christopher Nolan',country:'United Kingdom'}},
+      {_id:303,title:'Parasite',year:2019,genre:'Thriller',rating:8.5,director:{name:'Bong Joon-ho',country:'South Korea'}},
+      {_id:304,title:'The Godfather',year:1972,genre:'Crime',rating:9.2,director:{name:'Francis Ford Coppola',country:'United States'}},
+      {_id:305,title:'Pulp Fiction',year:1994,genre:'Crime',rating:8.9,director:{name:'Quentin Tarantino',country:'United States'}},
+      {_id:306,title:'The Grand Budapest Hotel',year:2014,genre:'Comedy',rating:8.1,director:{name:'Wes Anderson',country:'United States'}},
+      {_id:307,title:'Spirited Away',year:2001,genre:'Animation',rating:8.6,director:{name:'Hayao Miyazaki',country:'Japan'}},
+      {_id:308,title:'The Dark Knight',year:2008,genre:'Action',rating:9.0,director:{name:'Christopher Nolan',country:'United Kingdom'}},
+      {_id:309,title:'Whiplash',year:2014,genre:'Drama',rating:8.5,director:{name:'Damien Chazelle',country:'United States'}},
+      {_id:310,title:'Dune',year:2021,genre:'Sci-Fi',rating:8.0,director:{name:'Denis Villeneuve',country:'Canada'}}
+    ]
+  };
+
+  const collectionMeta = {
+    employees: {icon:'👥', label:'Employees'},
+    books: {icon:'📚', label:'Books'},
+    movies: {icon:'🎬', label:'Movies'}
+  };
+
+  // A small parser for the mongosh subset used in this practice.
+  function tokenize(source) {
+    const tokens = [];
+    let i = 0;
+    while (i < source.length) {
+      const c = source[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (c === '/' && source[i+1] === '/') { while (i < source.length && source[i] !== '\n') i++; continue; }
+      if (c === '/' && source[i+1] === '*') {
+        i += 2; const end = source.indexOf('*/', i); if (end < 0) throw new Error('Незакрытый комментарий.'); i = end + 2; continue;
+      }
+      if (c === '"' || c === "'") {
+        const quote = c; i++; let value = '';
+        while (i < source.length && source[i] !== quote) {
+          if (source[i] === '\\') {
+            i++; if (i >= source.length) throw new Error('Незавершённая escape-последовательность.');
+            const esc = source[i]; value += esc === 'n' ? '\n' : esc === 't' ? '\t' : esc; i++;
+          } else { value += source[i++]; }
+        }
+        if (source[i] !== quote) throw new Error('Строка не закрыта кавычкой.');
+        i++; tokens.push({type:'string', value}); continue;
+      }
+      const numberMatch = source.slice(i).match(/^-?\d+(?:\.\d+)?/);
+      if (numberMatch) { tokens.push({type:'number', value:Number(numberMatch[0])}); i += numberMatch[0].length; continue; }
+      const idMatch = source.slice(i).match(/^[$A-Za-z_][$\w]*/);
+      if (idMatch) { tokens.push({type:'id', value:idMatch[0]}); i += idMatch[0].length; continue; }
+      if ('{}[]():,. ;'.includes(c)) { if (c !== ' ') tokens.push({type:c, value:c}); i++; continue; }
+      throw new Error(`Неожиданный символ «${c}» в позиции ${i}. Проверь синтаксис.`);
+    }
+    return tokens;
+  }
+  class Parser {
+    constructor(tokens) { this.t = tokens; this.i = 0; }
+    peek(type, value) { const t = this.t[this.i]; return !!t && t.type === type && (value === undefined || t.value === value); }
+    take(type, value) {
+      const t = this.t[this.i];
+      if (!t || t.type !== type || (value !== undefined && t.value !== value)) throw new Error(`Ожидалось «${value ?? type}» в выражении.`);
+      this.i++; return t;
+    }
+    parseValue() {
+      if (this.peek('{')) return this.parseObject();
+      if (this.peek('[')) return this.parseArray();
+      if (this.peek('string')) return this.take('string').value;
+      if (this.peek('number')) return this.take('number').value;
+      if (this.peek('id')) {
+        const v = this.take('id').value;
+        if (v === 'true') return true;
+        if (v === 'false') return false;
+        if (v === 'null') return null;
+        throw new Error(`Неизвестное значение «${v}». Используй строку в кавычках или число.`);
+      }
+      throw new Error('Не удалось прочитать значение. Проверь фигурные скобки, кавычки и запятые.');
+    }
+    parseObject() {
+      this.take('{'); const obj = {};
+      while (!this.peek('}')) {
+        const keyToken = this.t[this.i];
+        if (!keyToken || !['id','string'].includes(keyToken.type)) throw new Error('В объекте ожидалось имя поля.');
+        this.i++; const key = keyToken.value; this.take(':'); obj[key] = this.parseValue();
+        if (this.peek(',')) { this.take(','); if (this.peek('}')) break; }
+        else if (!this.peek('}')) throw new Error('Ожидалась запятая между полями объекта.');
+      }
+      this.take('}'); return obj;
+    }
+    parseArray() {
+      this.take('['); const arr = [];
+      while (!this.peek(']')) {
+        arr.push(this.parseValue());
+        if (this.peek(',')) { this.take(','); if (this.peek(']')) break; }
+        else if (!this.peek(']')) throw new Error('Ожидалась запятая между элементами массива.');
+      }
+      this.take(']'); return arr;
+    }
+    parseQuery() {
+      this.take('id','db'); this.take('.');
+      const collection = this.take('id').value; this.take('.');
+      const method = this.take('id').value; this.take('(');
+      const args = [];
+      while (!this.peek(')')) {
+        args.push(this.parseValue());
+        if (this.peek(',')) this.take(',');
+        else if (!this.peek(')')) throw new Error('Ожидалась запятая между аргументами метода.');
+      }
+      this.take(')'); if (this.peek(';')) this.take(';');
+      if (this.i !== this.t.length) throw new Error('В одном поле ввода должна быть одна mongosh-команда.');
+      return {collection, method, args};
+    }
+  }
+
+  function getPath(obj, path) {
+    const parts = path.split('.'); let cur = obj;
+    for (const part of parts) {
+      if (cur === null || cur === undefined || !Object.prototype.hasOwnProperty.call(cur, part)) return {exists:false, value:undefined};
+      cur = cur[part];
+    }
+    return {exists:true, value:cur};
+  }
+  function setPath(obj, path, value) {
+    const parts = path.split('.'); let cur = obj;
+    for (let i=0;i<parts.length-1;i++) {
+      if (!cur[parts[i]] || typeof cur[parts[i]] !== 'object' || Array.isArray(cur[parts[i]])) cur[parts[i]] = {};
+      cur = cur[parts[i]];
+    }
+    cur[parts[parts.length-1]] = clone(value);
+  }
+  function unsetPath(obj, path) {
+    const parts = path.split('.'); let cur = obj;
+    for (let i=0;i<parts.length-1;i++) { if (!cur || typeof cur !== 'object') return; cur = cur[parts[i]]; }
+    if (cur && typeof cur === 'object') delete cur[parts[parts.length-1]];
+  }
+  function compare(a,b,op) {
+    if (op === '$eq') return stable(a) === stable(b);
+    if (op === '$ne') return stable(a) !== stable(b);
+    if (op === '$gt') return a > b;
+    if (op === '$gte') return a >= b;
+    if (op === '$lt') return a < b;
+    if (op === '$lte') return a <= b;
+    return false;
+  }
+  function conditionMatches(actual, exists, condition) {
+    if (condition && typeof condition === 'object' && !Array.isArray(condition)) {
+      const keys = Object.keys(condition);
+      const isOperators = keys.some(k => k.startsWith('$'));
+      if (isOperators) {
+        return keys.every(op => {
+          const expected = condition[op];
+          if (op === '$exists') return exists === Boolean(expected);
+          if (op === '$ne') return !exists || compare(actual, expected, '$ne');
+          if (op === '$nin') return !exists || (Array.isArray(expected) && !expected.some(x => stable(x) === stable(actual)));
+          if (op === '$in') return exists && Array.isArray(expected) && expected.some(x => stable(x) === stable(actual));
+          if (op === '$not') return !conditionMatches(actual, exists, expected);
+          if (!exists) return false;
+          if (op === '$gt' || op === '$gte' || op === '$lt' || op === '$lte' || op === '$eq') return compare(actual, expected, op);
+          throw new Error(`Оператор ${op} пока не поддерживается тренажёром.`);
+        });
+      }
+      return exists && stable(actual) === stable(condition);
+    }
+    return exists && stable(actual) === stable(condition);
+  }
+  function matches(doc, filter) {
+    if (!filter || typeof filter !== 'object' || Array.isArray(filter)) throw new Error('Filter должен быть объектом { ... }.');
+    return Object.keys(filter).every(key => {
+      const value = filter[key];
+      if (key === '$and') {
+        if (!Array.isArray(value)) throw new Error('$and должен принимать массив условий.');
+        return value.every(f => matches(doc, f));
+      }
+      if (key === '$or') {
+        if (!Array.isArray(value)) throw new Error('$or должен принимать массив условий.');
+        return value.some(f => matches(doc, f));
+      }
+      if (key === '$nor') {
+        if (!Array.isArray(value)) throw new Error('$nor должен принимать массив условий.');
+        return !value.some(f => matches(doc, f));
+      }
+      const found = getPath(doc, key);
+      return conditionMatches(found.value, found.exists, value);
+    });
+  }
+  function applyProjection(doc, projection) {
+    if (!projection || typeof projection !== 'object' || Array.isArray(projection)) throw new Error('Projection должен быть объектом.');
+    const entries = Object.entries(projection);
+    const include = entries.filter(([k,v]) => v === 1 || v === true).map(([k]) => k);
+    const exclude = entries.filter(([k,v]) => v === 0 || v === false).map(([k]) => k);
+    const hasInclude = include.length > 0;
+    const hasExcludeOtherThanId = exclude.some(k => k !== '_id');
+    if (hasInclude && hasExcludeOtherThanId) throw new Error('Нельзя смешивать включение и исключение полей в projection (кроме _id).');
+    if (hasInclude) {
+      const out = {};
+      if (projection._id !== 0 && Object.prototype.hasOwnProperty.call(doc,'_id')) out._id = clone(doc._id);
+      include.forEach(path => { const found = getPath(doc,path); if (found.exists) setPath(out,path,found.value); });
+      return out;
+    }
+    const out = clone(doc);
+    exclude.forEach(path => unsetPath(out,path));
+    return out;
+  }
+  function applyUpdate(doc, update) {
+    if (!update || typeof update !== 'object' || Array.isArray(update)) throw new Error('Update должен быть объектом.');
+    for (const [operator, fields] of Object.entries(update)) {
+      if (!operator.startsWith('$')) throw new Error('В этой практике используй update operators, например $set.');
+      for (const [path, value] of Object.entries(fields || {})) {
+        if (operator === '$set') setPath(doc,path,value);
+        else if (operator === '$inc') {
+          const current = getPath(doc,path);
+          if (current.exists && typeof current.value !== 'number') throw new Error(`Поле ${path} не является числом — $inc невозможен.`);
+          if (typeof value !== 'number') throw new Error('$inc принимает числовое значение.');
+          setPath(doc,path,(current.exists ? current.value : 0) + value);
+        } else if (operator === '$unset') unsetPath(doc,path);
+        else if (operator === '$push' || operator === '$addToSet') {
+          const current = getPath(doc,path);
+          if (!current.exists) setPath(doc,path,[value]);
+          else if (!Array.isArray(current.value)) throw new Error(`Поле ${path} не является массивом.`);
+          else if (operator === '$push' || !current.value.some(x => stable(x) === stable(value))) current.value.push(clone(value));
+        } else if (operator === '$pull') {
+          const current = getPath(doc,path);
+          if (current.exists) {
+            if (!Array.isArray(current.value)) throw new Error(`Поле ${path} не является массивом.`);
+            const next = current.value.filter(x => stable(x) !== stable(value));
+            setPath(doc,path,next);
+          }
+        } else throw new Error(`Update operator ${operator} пока не поддерживается.`);
+      }
+    }
+  }
+
+  function executeQuery(source, baseDocs, collectionName) {
+    const tokens = tokenize(source);
+    const parsed = new Parser(tokens).parseQuery();
+    if (parsed.collection !== collectionName) throw new Error(`В этом варианте коллекция называется ${collectionName}, а не ${parsed.collection}.`);
+    const docs = clone(baseDocs);
+    const args = parsed.args;
+    const filter = args[0] === undefined ? {} : args[0];
+    let result;
+    const method = parsed.method;
+    if (method === 'find') {
+      const projection = args[1];
+      const found = docs.filter(d => matches(d,filter));
+      result = projection ? found.map(d => applyProjection(d,projection)) : found;
+    } else if (method === 'findOne') {
+      const doc = docs.find(d => matches(d,filter));
+      result = doc ? (args[1] ? applyProjection(doc,args[1]) : doc) : null;
+    } else if (method === 'countDocuments') {
+      result = docs.filter(d => matches(d,filter)).length;
+    } else if (method === 'insertOne') {
+      const doc = args[0];
+      if (!doc || typeof doc !== 'object' || Array.isArray(doc)) throw new Error('insertOne принимает один документ { ... }.');
+      if (doc._id === undefined) doc._id = Math.max(0,...docs.map(d => Number(d._id)||0)) + 1;
+      if (docs.some(d => stable(d._id) === stable(doc._id))) throw new Error(`E11000 duplicate key: _id ${doc._id} уже существует.`);
+      docs.push(clone(doc)); result = {acknowledged:true, insertedId:doc._id};
+    } else if (method === 'insertMany') {
+      const list = args[0];
+      if (!Array.isArray(list)) throw new Error('insertMany принимает массив документов [ ... ].');
+      const insertedIds = {};
+      list.forEach((item,index) => {
+        const doc = clone(item);
+        if (doc._id === undefined) doc._id = Math.max(0,...docs.map(d => Number(d._id)||0)) + 1;
+        if (docs.some(d => stable(d._id) === stable(doc._id))) throw new Error(`E11000 duplicate key: _id ${doc._id} уже существует.`);
+        docs.push(doc); insertedIds[index] = doc._id;
+      });
+      result = {acknowledged:true, insertedCount:list.length, insertedIds};
+    } else if (method === 'updateOne' || method === 'updateMany') {
+      const update = args[1]; if (!update) throw new Error(`${method} требует второй аргумент update.`);
+      const indexes = [];
+      docs.forEach((d,i) => { if (matches(d,filter)) indexes.push(i); });
+      const chosen = method === 'updateOne' ? indexes.slice(0,1) : indexes;
+      let modifiedCount = 0;
+      chosen.forEach(i => { const before = stable(docs[i]); applyUpdate(docs[i],update); if (before !== stable(docs[i])) modifiedCount++; });
+      result = {acknowledged:true, matchedCount:chosen.length, modifiedCount, upsertedCount:0};
+    } else if (method === 'deleteOne' || method === 'deleteMany') {
+      const indexes = [];
+      docs.forEach((d,i) => { if (matches(d,filter)) indexes.push(i); });
+      const chosen = method === 'deleteOne' ? indexes.slice(0,1) : indexes;
+      const remove = new Set(chosen);
+      const kept = docs.filter((d,i) => !remove.has(i));
+      result = {acknowledged:true, deletedCount:chosen.length};
+      return {parsed,result,dataAfter:kept};
+    } else {
+      throw new Error(`Метод ${method} пока не поддерживается. Используй find, countDocuments, insertOne/insertMany, updateOne/updateMany, deleteOne/deleteMany.`);
+    }
+    return {parsed,result,dataAfter:docs};
+  }
+
+  function makeEmployeeDoc(id,name,age,food,artist) {
+    return {_id:id,name,age,privileges:'user',phone:{personal:'70-321-45-67',work:'71-321-45-67'},favorites:{food,artist}};
+  }
+  function makeBookDoc(id,title,author,city,price,stock,year,genre) {
+    return {_id:id,title,author:{name:author,city},price,stock,year,genre};
+  }
+  function makeMovieDoc(id,title,year,genre,rating,director,country) {
+    return {_id:id,title,year,genre,rating,director:{name:director,country}};
+  }
+
+  function taskObject(level, title, prompt, solution, kind, hint) {
+    return {level,title,prompt,solution,kind,hint};
+  }
+  function buildEasy(collection) {
+    const options = {
+      employees: [
+        () => taskObject('easy','Поиск по возрасту','Найди сотрудников старше 30 лет.','db.employees.find({ age: { $gt: 30 } })','read','find() + $gt.'),
+        () => taskObject('easy','Подсчёт по роли','Посчитай сотрудников с ролью "user".','db.employees.countDocuments({ privileges: "user" })','read','countDocuments() + точное совпадение.'),
+        () => taskObject('easy','Добавление сотрудника','Добавь сотрудника: name "Nurlan", age 26, privileges "user".','db.employees.insertOne({ name: "Nurlan", age: 26, privileges: "user" })','write','Один короткий документ через insertOne().')
+      ],
+      books: [
+        () => taskObject('easy','Поиск по цене','Найди книги дешевле 6000.','db.books.find({ price: { $lt: 6000 } })','read','find() + $lt.'),
+        () => taskObject('easy','Подсчёт доступных книг','Посчитай книги, у которых stock не равен 0.','db.books.countDocuments({ stock: { $ne: 0 } })','read','countDocuments() + $ne.'),
+        () => taskObject('easy','Добавление книги','Добавь книгу: title "MongoDB Guide", price 6400, stock 6.','db.books.insertOne({ title: "MongoDB Guide", price: 6400, stock: 6 })','write','Один короткий документ через insertOne().')
+      ],
+      movies: [
+        () => taskObject('easy','Поиск по рейтингу','Найди фильмы с рейтингом не ниже 8.5.','db.movies.find({ rating: { $gte: 8.5 } })','read','find() + $gte.'),
+        () => taskObject('easy','Подсчёт фильмов','Посчитай фильмы, выпущенные до 2000 года.','db.movies.countDocuments({ year: { $lt: 2000 } })','read','countDocuments() + $lt.'),
+        () => taskObject('easy','Добавление фильма','Добавь фильм: title "Steppe Code", year 2024, genre "Drama".','db.movies.insertOne({ title: "Steppe Code", year: 2024, genre: "Drama" })','write','Один короткий документ через insertOne().')
+      ]
+    };
+    return rand(options[collection])();
+  }
+  function buildMedium(collection) {
+    const options = {
+      employees: [
+        () => taskObject('medium','Вложенное поле','Найди сотрудников, чья любимая еда — "sushi".','db.employees.find({ "favorites.food": "sushi" })','read','Используй dot notation: "favorites.food".'),
+        () => taskObject('medium','Projection','Найди сотрудников с ролью "user". Покажи только name и favorites, без _id.','db.employees.find({ privileges: "user" }, { name: 1, favorites: 1, _id: 0 })','read','Второй аргумент find() — projection.'),
+        () => taskObject('medium','Обновление вложенного поля','Измени личный номер Willy на "70-999-88-77". Рабочий номер сохрани.','db.employees.updateOne({ name: "Willy" }, { $set: { "phone.personal": "70-999-88-77" } })','write','updateOne() + $set по пути phone.personal.')
+      ],
+      books: [
+        () => taskObject('medium','Вложенное поле автора','Найди книги, автор которых из Almaty.','db.books.find({ "author.city": "Almaty" })','read','Используй dot notation: "author.city".'),
+        () => taskObject('medium','Projection','Найди книги жанра "database". Покажи только title и author, без _id.','db.books.find({ genre: "database" }, { title: 1, author: 1, _id: 0 })','read','Filter — первый аргумент, projection — второй.'),
+        () => taskObject('medium','Обновление вложенного поля','У книги "MongoDB Basics" измени город автора на "Astana". Остальные поля сохрани.','db.books.updateOne({ title: "MongoDB Basics" }, { $set: { "author.city": "Astana" } })','write','Обнови только author.city через dot notation.')
+      ],
+      movies: [
+        () => taskObject('medium','Вложенное поле режиссёра','Найди фильмы режиссёров из United Kingdom.','db.movies.find({ "director.country": "United Kingdom" })','read','Используй dot notation: "director.country".'),
+        () => taskObject('medium','Projection','Найди фильмы жанра "Sci-Fi". Покажи только title и director, без _id.','db.movies.find({ genre: "Sci-Fi" }, { title: 1, director: 1, _id: 0 })','read','Второй аргумент find() задаёт projection.'),
+        () => taskObject('medium','Обновление фильма','Измени рейтинг "Inception" на 9.1.','db.movies.updateOne({ title: "Inception" }, { $set: { rating: 9.1 } })','write','updateOne() + $set.')
+      ]
+    };
+    return rand(options[collection])();
+  }
+  function buildHard(collection) {
+    const options = {
+      employees: [
+        () => taskObject('hard','Удаление по двум условиям','Удали всех сотрудников, у которых любимая еда sushi И возраст не меньше 30.','db.employees.deleteMany({ "favorites.food": "sushi", age: { $gte: 30 } })','write','Один deleteMany(); оба условия должны совпасть.'),
+        () => taskObject('hard','Массовое обновление','Для сотрудников с food sushi и age не меньше 30 установи privileges: "reviewed".','db.employees.updateMany({ "favorites.food": "sushi", age: { $gte: 30 } }, { $set: { privileges: "reviewed" } })','write','updateMany() + два условия в filter + $set.'),
+        () => taskObject('hard','Логическое ИЛИ','Найди сотрудников старше 40 лет ИЛИ с ролью "analyst".','db.employees.find({ $or: [ { age: { $gt: 40 } }, { privileges: "analyst" } ] })','read','Используй $or: достаточно одного совпадения.')
+      ],
+      books: [
+        () => taskObject('hard','Два условия поиска','Найди книги авторов из Almaty дешевле 6000.','db.books.find({ "author.city": "Almaty", price: { $lt: 6000 } })','read','Два условия в одном filter означают AND.'),
+        () => taskObject('hard','Массовое обновление','Для книг авторов из Almaty с stock больше 0 установи genre: "local-pick".','db.books.updateMany({ "author.city": "Almaty", stock: { $gt: 0 } }, { $set: { genre: "local-pick" } })','write','updateMany() + два условия + $set.'),
+        () => taskObject('hard','Диапазон и дополнительное условие','Удали книги с ценой от 5000 до 7000 включительно, если stock не равен 0.','db.books.deleteMany({ price: { $gte: 5000, $lte: 7000 }, stock: { $ne: 0 } })','write','deleteMany(); диапазон цены и отдельное условие stock.')
+      ],
+      movies: [
+        () => taskObject('hard','Удаление по двум условиям','Удали фильмы из United States, выпущенные до 2000 года.','db.movies.deleteMany({ "director.country": "United States", year: { $lt: 2000 } })','write','deleteMany() + nested field + условие по году.'),
+        () => taskObject('hard','Массовое обновление','Для фильмов до 2010 года с рейтингом не ниже 8.5 установи genre: "classic".','db.movies.updateMany({ year: { $lt: 2010 }, rating: { $gte: 8.5 } }, { $set: { genre: "classic" } })','write','updateMany() + два условия + $set.'),
+        () => taskObject('hard','Логическое ИЛИ','Найди фильмы жанра Crime ИЛИ с рейтингом ниже 8.2.','db.movies.find({ $or: [ { genre: "Crime" }, { rating: { $lt: 8.2 } } ] })','read','Используй $or между двумя условиями.')
+      ]
+    };
+    return rand(options[collection])();
+  }
+
+  let state = {collection:null, baseDocs:[], tasks:[], startAt:0, seconds:360, timerHandle:null, checked:new Map(), executions:new Map(), finished:false, score:0};
+  const levelInfo = {
+    easy:{label:'EASY',points:1,title:'1 команда · ~45 сек'},
+    medium:{label:'MEDIUM',points:2,title:'1 команда · ~1 мин'},
+    hard:{label:'HARD',points:3,title:'Составной запрос · ~2 мин'}
+  };
+
+  const recentVariants = new Set();
+  function generateAttempt() {
+    let collection, baseDocs, tasks, signature;
+    let tries = 0;
+    do {
+      collection = rand(['employees','books','movies']);
+      baseDocs = shuffle(datasets[collection]).map(clone);
+      tasks = [buildEasy(collection),buildMedium(collection),buildHard(collection)];
+      signature = [collection, ...tasks.map(t => t.title)].join('|');
+      tries++;
+      if (tries > 80 && recentVariants.size > 0) recentVariants.clear();
+    } while (recentVariants.has(signature));
+    recentVariants.add(signature);
+    tasks.forEach((t,i) => {
+      const expected = executeQuery(t.solution,baseDocs,collection);
+      t.expectedResult = expected.result;
+      t.expectedData = expected.dataAfter;
+      t.number = i+1;
+    });
+    return {collection,baseDocs,tasks};
+  }
+
+  function pretty(value) {
+    return JSON.stringify(value, null, 2);
+  }
+  function toast(message) {
+    const el = $('toast'); el.textContent = message; el.classList.add('show');
+    clearTimeout(toast._timer); toast._timer = setTimeout(() => el.classList.remove('show'),2200);
+  }
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function renderTask(task) {
+    const info = levelInfo[task.level];
+    const card = document.createElement('article');
+    card.className = 'task-card'; card.id = `task-${task.number}`;
+    card.innerHTML = `
+      <div class="task-head">
+        <div class="task-title-wrap"><div class="task-number">0${task.number}</div><div class="task-name"><strong>${escapeHtml(task.title)}</strong><span>${info.title} · ${info.points} ${info.points===1?'балл':'балла'}</span></div></div>
+        <span class="difficulty ${task.level}">${info.label}</span>
+      </div>
+      <div class="task-body">
+        <div class="prompt">${escapeHtml(task.prompt).replace(/(\$[A-Za-z]+|_[a-zA-Z]+|favorites\.food|author\.city|director\.country|phone\.personal|phone\.work)/g,'<code>$1</code>')}</div>
+        <div class="editor-label"><span>Mongo Shell · задача ${task.number}</span><span>Одна команда</span></div>
+        <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" data-task="${task.number}" placeholder="db.${state.collection}.find({ ... })"></textarea>
+        <div class="task-actions">
+          <button class="btn secondary run-btn" data-task="${task.number}">▶ Выполнить</button>
+          <button class="btn primary check-btn" data-task="${task.number}">Проверить ответ</button>
+          <button class="btn ghost clear-btn" data-task="${task.number}">Очистить</button>
+          <span class="status" id="status-${task.number}">Не проверено</span>
+        </div>
+        <div class="output" id="output-${task.number}">
+          <div class="output-head"><span>Результат mongosh</span><span class="exec-state" id="exec-state-${task.number}">Выполнено</span></div>
+          <pre id="output-text-${task.number}"></pre>
+          <div class="output-foot" id="output-foot-${task.number}"></div>
+        </div>
+        <div class="feedback" id="feedback-${task.number}"></div>
+      </div>`;
+    return card;
+  }
+
+  function renderAttempt() {
+    $('collectionIcon').textContent = collectionMeta[state.collection].icon;
+    $('collectionName').textContent = state.collection;
+    $('collectionCount').textContent = `${state.baseDocs.length} документов · база defense_practice`;
+    $('sampleDoc').textContent = pretty(state.baseDocs[0]);
+    $('allDocs').textContent = pretty(state.baseDocs);
+    $('allData').classList.remove('open'); $('toggleData').textContent = '＋ Показать все документы';
+    const container = $('tasksContainer'); container.innerHTML = '';
+    state.tasks.forEach(t => container.appendChild(renderTask(t)));
+    container.querySelectorAll('.run-btn').forEach(b => b.addEventListener('click',() => runTask(Number(b.dataset.task),false)));
+    container.querySelectorAll('.check-btn').forEach(b => b.addEventListener('click',() => runTask(Number(b.dataset.task),true)));
+    container.querySelectorAll('.clear-btn').forEach(b => b.addEventListener('click',() => {
+      const n = Number(b.dataset.task); const editor = container.querySelector(`textarea[data-task="${n}"]`); editor.value=''; editor.focus();
+    }));
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const checked = [...state.checked.values()];
+    const count = checked.length;
+    const score = checked.reduce((sum,x) => sum + (x.correct ? x.points : 0),0);
+    state.score = score;
+    $('progressText').textContent = `${count} / 3`;
+    $('progressFill').style.width = `${count/3*100}%`;
+    $('scoreText').textContent = `${score} / 6 баллов`;
+    $('scoreFill').style.width = `${score/6*100}%`;
+  }
+
+  function displayExecution(number, execution) {
+    const out = $('output-'+number); out.classList.add('show');
+    $('output-text-'+number).textContent = pretty(execution.result);
+    const method = execution.parsed.method;
+    const before = state.baseDocs.length, after = execution.dataAfter.length;
+    let foot = `Коллекция: ${state.collection} · метод: ${method}`;
+    if (['insertOne','insertMany'].includes(method)) foot += ` · документов стало: ${after} (исходно ${before})`;
+    if (['deleteOne','deleteMany'].includes(method)) foot += ` · документов осталось: ${after} (исходно ${before})`;
+    if (['updateOne','updateMany'].includes(method)) foot += ' · изменения показаны в preview ниже';
+    if (['insertOne','insertMany','deleteOne','deleteMany','updateOne','updateMany'].includes(method)) foot += `\nPreview after operation:\n${pretty(execution.dataAfter)}`;
+    $('output-foot-'+number).textContent = foot;
+    $('exec-state-'+number).textContent = 'Выполнено';
+  }
+
+  function runTask(number, check) {
+    if (state.finished) return;
+    const editor = document.querySelector(`textarea[data-task="${number}"]`);
+    const code = editor.value.trim();
+    const feedback = $('feedback-'+number);
+    if (!code) { toast('Сначала введи mongosh-команду.'); editor.focus(); return; }
+    if (!check && state.checked.has(number)) {
+      state.checked.delete(number);
+      $('status-'+number).textContent = 'Не проверено';
+      $('status-'+number).className = 'status';
+      updateProgress();
+    }
+    try {
+      const execution = executeQuery(code,state.baseDocs,state.collection);
+      state.executions.set(number,execution);
+      displayExecution(number,execution);
+      if (check) {
+        const task = state.tasks[number-1];
+        const isWrite = task.kind === 'write';
+        const correct = isWrite
+          ? sameSet(execution.dataAfter,task.expectedData)
+          : (Array.isArray(task.expectedResult) ? sameSet(execution.result,task.expectedResult) : stable(execution.result) === stable(task.expectedResult));
+        state.checked.set(number,{correct,points:levelInfo[task.level].points});
+        feedback.className = `feedback show ${correct?'good':'bad'}`;
+        feedback.textContent = correct
+          ? `Правильно. Результат соответствует заданию. Начислено ${levelInfo[task.level].points} ${levelInfo[task.level].points===1?'балл':'балла'}.`
+          : (isWrite
+              ? 'Изменённые данные не совпадают с ожидаемым состоянием. Проверь filter, update operator и какие документы затронуты. Данные автоматически сброшены для следующего запуска.'
+              : 'Результат запроса не совпадает с ожидаемыми документами. Проверь оператор, границы условия и projection.');
+        const status = $('status-'+number); status.textContent = correct ? '✓ Верно' : '✕ Ошибка'; status.className = `status ${correct?'correct':'wrong'}`;
+        updateProgress();
+      } else {
+        feedback.className = 'feedback show neutral';
+        feedback.textContent = 'Запрос выполнен. Проверь вывод и при необходимости исправь команду, затем нажми «Проверить ответ».';
+      }
+    } catch (err) {
+      const out = $('output-'+number); out.classList.add('show');
+      $('output-text-'+number).textContent = `Error: ${err.message}`;
+      $('output-foot-'+number).textContent = 'Запрос не выполнен. Исходные данные не изменены.';
+      $('exec-state-'+number).textContent = 'Ошибка';
+      feedback.className = 'feedback show bad'; feedback.textContent = 'MongoDB не смогла выполнить команду. Исправь синтаксис или условие и запусти снова.';
+      state.executions.delete(number);
+      if (check) {
+        state.checked.set(number,{correct:false,points:0});
+        $('status-'+number).textContent = '✕ Ошибка'; $('status-'+number).className='status wrong'; updateProgress();
+      }
+    }
+  }
+
+  function startTimer() {
+    clearInterval(state.timerHandle);
+    state.startAt = Date.now(); state.seconds = 360; state.finished = false;
+    updateTimer();
+    state.timerHandle = setInterval(() => {
+      const elapsed = Math.floor((Date.now()-state.startAt)/1000);
+      state.seconds = Math.max(0,360-elapsed); updateTimer();
+      if (state.seconds <= 0) finishAttempt(true);
+    },250);
+  }
+  function updateTimer() {
+    const m = Math.floor(state.seconds/60).toString().padStart(2,'0');
+    const s = (state.seconds%60).toString().padStart(2,'0');
+    $('timer').textContent = `${m}:${s}`;
+    const pill = $('timerPill'); pill.classList.toggle('warning',state.seconds<=120 && state.seconds>60); pill.classList.toggle('danger',state.seconds<=60);
+  }
+  function begin() {
+    clearInterval(state.timerHandle);
+    const generated = generateAttempt();
+    state.collection = generated.collection; state.baseDocs = generated.baseDocs; state.tasks = generated.tasks;
+    state.checked = new Map(); state.executions = new Map(); state.finished = false;
+    $('welcomeScreen').classList.add('hidden'); $('finishScreen').classList.add('hidden'); $('practiceScreen').classList.remove('hidden');
+    renderAttempt(); startTimer(); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function finishAttempt(timeout=false) {
+    if (state.finished) return;
+    state.finished = true; clearInterval(state.timerHandle);
+    const score = state.score;
+    const checked = [...state.checked.values()];
+    const answered = checked.length;
+    $('practiceScreen').classList.add('hidden'); $('welcomeScreen').classList.add('hidden'); $('finishScreen').classList.remove('hidden');
+    $('finishTitle').textContent = timeout ? 'Время вышло' : 'Защита завершена';
+    $('finalScore').textContent = `${score} / 6`;
+    $('finishDetail').textContent = `${collectionMeta[state.collection].label}: ${answered} из 3 задач проверено. ${timeout?'Попытка автоматически завершена по таймеру.':'Ты завершил попытку досрочно.'} Ошибочные ответы можно разобрать в следующем раунде.`;
+    const list = $('resultList'); list.innerHTML = '';
+    state.tasks.forEach(t => {
+      const check = state.checked.get(t.number);
+      const row = document.createElement('div'); row.className='result-row';
+      row.innerHTML = `<span>${t.number}. ${escapeHtml(t.title)} <small style="color:#8195b1">(${levelInfo[t.level].label})</small></span><span style="color:${check?.correct?'#64dfb2':'#ff9aa6'}">${check?.correct?'+'+levelInfo[t.level].points+' балл':'0 баллов'}</span>`;
+      list.appendChild(row);
+    });
+  }
+  function reviewTasks() {
+    $('finishScreen').classList.add('hidden'); $('practiceScreen').classList.remove('hidden');
+    // Review mode freezes timer and keeps the last attempt visible.
+    $('timer').textContent = '00:00';
+    document.querySelectorAll('.editor,.run-btn,.check-btn,.clear-btn').forEach(el => { if (el.matches('textarea,button')) el.disabled = true; });
+    $('finishBtn').disabled = true; $('newAttemptBtn').disabled = false;
+    toast('Режим просмотра: ответы доступны, редактирование отключено.');
+  }
+
+  $('startBtn').addEventListener('click',begin);
+  $('againBtn').addEventListener('click',begin);
+  $('newAttemptBtn').addEventListener('click',() => {
+    if (!confirm('Начать новую случайную попытку? Текущий вариант и ответы будут сброшены.')) return;
+    begin();
+  });
+  $('finishBtn').addEventListener('click',() => {
+    if (!confirm('Завершить защиту сейчас? Проверенные ответы будут учтены.')) return;
+    finishAttempt(false);
+  });
+  $('reviewBtn').addEventListener('click',reviewTasks);
+  $('toggleData').addEventListener('click',() => {
+    const open = $('allData').classList.toggle('open');
+    $('toggleData').textContent = open ? '− Скрыть документы' : '＋ Показать все документы';
+  });
+
+  // Keyboard shortcut: Ctrl/Cmd + Enter runs the task in the focused editor.
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && e.target.matches('.editor')) {
+      const n = Number(e.target.dataset.task); runTask(n,false);
+    }
+  });
+})();
+</script>
+</body>
+</html>
