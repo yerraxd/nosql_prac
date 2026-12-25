@@ -89,6 +89,7 @@
   .difficulty.medium { color:#ffd27c; background:#40321a; border:1px solid #6b5124; }
   .difficulty.hard { color:#ff9aa6; background:#431f2b; border:1px solid #713442; }
   .task-body { padding:17px 18px 18px; }
+  .task-dataset{margin:0 0 13px;border:1px solid #263b56;border-radius:10px;background:#0d192a;overflow:hidden}.task-dataset summary{padding:9px 11px;color:#9fc4e7;font-size:10px;font-weight:750;cursor:pointer;letter-spacing:.35px}.task-dataset pre{margin:0;padding:10px 12px;border-top:1px solid #263b56;max-height:210px;overflow:auto;color:#cbd8eb;font:10px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
   .prompt { font-size:14px; line-height:1.55; color:#e3ebf8; margin-bottom:13px; }
   .prompt code { color:#a9cbff; background:#1a2b46; border:1px solid #2a4264; border-radius:5px; padding:1px 5px; font-family:ui-monospace,monospace; font-size:12px; }
   .editor-label { display:flex;justify-content:space-between;align-items:center;color:#91a5c2;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px; }
@@ -419,13 +420,14 @@ body[data-theme="ocean"] .collection-name{color:#e3f7ff}body[data-theme="ocean"]
 body[data-theme="ocean"] .task-card{background:linear-gradient(145deg,#0e304c,#0a263f);border:1px solid #245675;border-radius:17px;box-shadow:0 6px 0 #082038,0 13px 28px rgba(0,0,0,.15)}body[data-theme="ocean"] .task-head{border-bottom-color:#245675;background:linear-gradient(90deg,#123b5b,#0e2f4b)}body[data-theme="ocean"] .task-number{background:linear-gradient(145deg,#1a5c80,#124165);border-color:#337fa4;color:#a7edff}body[data-theme="ocean"] .task-name strong{color:#edfaff}body[data-theme="ocean"] .task-name span{color:#8db7ce}body[data-theme="ocean"] .difficulty.easy{color:#77e6bd;background:#123c43;border-color:#286b70}body[data-theme="ocean"] .difficulty.medium{color:#ffdc91;background:#443718;border-color:#80642d}body[data-theme="ocean"] .difficulty.hard{color:#ff9eae;background:#451e32;border-color:#7c3855}body[data-theme="ocean"] .prompt{color:#d9edf7}body[data-theme="ocean"] .prompt code{color:#7fe4ff;background:#103b59;border-color:#286b8e}body[data-theme="ocean"] .editor-label{color:#92bdd1}body[data-theme="ocean"] .editor{background:#041625;color:#dcf5ff;border-color:#285b78;box-shadow:inset 0 2px 8px #00101d}body[data-theme="ocean"] .editor:focus{border-color:#5cdbff;box-shadow:0 0 0 3px #4bcfff2b}body[data-theme="ocean"] .editor::placeholder{color:#668ba3}
 body[data-theme="ocean"] .btn.primary{background:linear-gradient(135deg,#48c8f2,#218bd1 58%,#2763bd);color:#fff;box-shadow:0 5px 0 #14558d,0 9px 17px #1479b533}body[data-theme="ocean"] .btn.primary:hover{background:linear-gradient(135deg,#70ddff,#298fdf)}body[data-theme="ocean"] .btn.secondary{background:#143e5d;color:#c7eafa;border-color:#2d6c8e}body[data-theme="ocean"] .btn.secondary:hover{background:#1b5275}body[data-theme="ocean"] .btn.ghost{color:#9fc4d7;border-color:#2b536c}body[data-theme="ocean"] .btn.ghost:hover{background:#10334f}body[data-theme="ocean"] .output{background:#061b2e;border-color:#285572}body[data-theme="ocean"] .output-head{background:#0e2b45;border-bottom-color:#244b67;color:#9bc5dc}body[data-theme="ocean"] .output pre{color:#cce9f5}body[data-theme="ocean"] .output-foot{border-top-color:#1c405a;color:#8fb3c6}body[data-theme="ocean"] .feedback.good{color:#a4f3db;background:#103831;border-color:#286958}body[data-theme="ocean"] .feedback.bad{color:#ffc0c8;background:#391e2a;border-color:#704050}body[data-theme="ocean"] .feedback.neutral{color:#c5e4f2;background:#12354e;border-color:#2a607f}
 body[data-theme="ocean"] .finish-screen h2{color:#effaff}body[data-theme="ocean"] .score{color:#68e3ff}body[data-theme="ocean"] .finish-detail{color:#a3c6d9}body[data-theme="ocean"] .result-row{border-color:#2a5673;background:#10304b;color:#e2f4fc}body[data-theme="ocean"] .toast{border-color:#2e7899;background:#0d3655;color:#e3f8ff}body[data-theme="ocean"] .footnote{color:#789eb5}
-.mode-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0 8px;text-align:left}.mode-choice{position:relative;display:flex;flex-direction:column;gap:7px;min-height:124px;padding:16px 42px 16px 16px;border:1px solid #2d3f5b;border-radius:12px;background:#101a2b;color:#e8eef8;text-align:left;transition:.18s ease}.mode-choice:hover{border-color:#70b8ff;transform:translateY(-2px)}.mode-choice.selected{border-color:#61caff;background:linear-gradient(140deg,#102f4c,#122842);box-shadow:0 0 0 2px #61caff22}.mode-number{font:800 9px ui-monospace,monospace;letter-spacing:1.3px;color:#81b9da}.mode-choice strong{font-size:15px}.mode-choice small{color:#9aafc5;font-size:11px;line-height:1.5}.mode-check{position:absolute;right:14px;top:14px;width:22px;height:22px;border:1px solid #405a75;border-radius:50%;display:grid;place-items:center;color:transparent;font-size:12px}.mode-choice.selected .mode-check{background:#5dd8ff;border-color:#5dd8ff;color:#052237}.mode-description{min-height:18px;margin:5px auto 14px!important;color:#8da8c2!important;font-size:11px!important;max-width:680px!important}
+.mode-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 8px;text-align:left}.mode-choice{position:relative;display:flex;flex-direction:column;gap:7px;min-height:124px;padding:16px 42px 16px 16px;border:1px solid #2d3f5b;border-radius:12px;background:#101a2b;color:#e8eef8;text-align:left;transition:.18s ease}.mode-choice:hover{border-color:#70b8ff;transform:translateY(-2px)}.mode-choice.selected{border-color:#61caff;background:linear-gradient(140deg,#102f4c,#122842);box-shadow:0 0 0 2px #61caff22}.mode-number{font:800 9px ui-monospace,monospace;letter-spacing:1.3px;color:#81b9da}.mode-choice strong{font-size:15px}.mode-choice small{color:#9aafc5;font-size:11px;line-height:1.5}.mode-check{position:absolute;right:14px;top:14px;width:22px;height:22px;border:1px solid #405a75;border-radius:50%;display:grid;place-items:center;color:transparent;font-size:12px}.mode-choice.selected .mode-check{background:#5dd8ff;border-color:#5dd8ff;color:#052237}.mode-description{min-height:18px;margin:5px auto 14px!important;color:#8da8c2!important;font-size:11px!important;max-width:680px!important}
 body[data-theme="ocean"] .mode-choice{background:#09263e;border-color:#285877;color:#e8f8ff}body[data-theme="ocean"] .mode-choice.selected{background:linear-gradient(140deg,#0f496b,#0c3455);border-color:#64dfff;box-shadow:0 0 0 2px #61caff20}body[data-theme="ocean"] .mode-number{color:#7ce5ff}body[data-theme="ocean"] .mode-choice small{color:#a5ccdd}body[data-theme="ocean"] .mode-check{border-color:#3c7795}body[data-theme="ocean"] .mode-choice.selected .mode-check{background:#6de6ff;color:#04243a;border-color:#6de6ff}body[data-theme="ocean"] .mode-description{color:#a0c5d9!important}
+@media(max-width:980px){.mode-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.mode-picker{grid-template-columns:1fr}.mode-choice{min-height:0;padding:14px 42px 14px 14px}}
 </style>
 
 </head>
-<body data-theme="midnight">
+<body data-theme="ocean">
 <div class="shell">
   <header class="topbar">
     <div class="brand">
@@ -435,8 +437,8 @@ body[data-theme="ocean"] .mode-choice{background:#09263e;border-color:#285877;co
     <div class="top-right">
       <div class="theme-switch" role="group" aria-label="Выбрать оформление">
         <span class="theme-label">ТЕМА</span>
-        <button class="theme-btn active" id="themeMidnight" type="button" aria-pressed="true">◐ Midnight</button>
-        <button class="theme-btn" id="themeOcean" type="button" aria-pressed="false">🌊 Ocean anime</button>
+        <button class="theme-btn" id="themeMidnight" type="button" aria-pressed="false">◐ Midnight</button>
+        <button class="theme-btn active" id="themeOcean" type="button" aria-pressed="true">🌊 Ocean anime</button>
       </div>
       <div class="top-meta">
         <div class="pill">ФОРМАТ <strong>3 задачи · 6 минут</strong></div>
@@ -451,9 +453,9 @@ body[data-theme="ocean"] .mode-choice{background:#09263e;border-color:#285877;co
     <div class="hero-copy">
       <div class="hero-eyebrow"><span class="live-dot"></span> PRACTICAL DEFENSE SIMULATOR <span class="eyebrow-divider">/</span> A2</div>
       <h2 class="hero-title">MongoDB<br><span>Defense Arena</span></h2>
-      <p class="hero-description">Три случайные задачи. Шесть минут. JSON, PowerShell и mongosh. Тренируйся на документах магазина, бронированиях и BSON-типах — без подключения к серверу.</p>
+      <p class="hero-description">Три случайные задачи. Шесть минут. Выбери реальные сливы, полный mongosh Assignment 2 или все среды Full Stack — без подключения к серверу.</p>
       <div class="hero-tags">
-        <span>JSON SYNTAX</span><span>EXTENDED JSON</span><span>BSON TYPES</span><span>6-MIN ROUND</span>
+        <span>REAL DEFENSE LEAKS</span><span>MONGOSH</span><span>JSON / BSON</span><span>6-MIN ROUND</span>
       </div>
       <div class="hero-bottomline"><span class="hero-index">02 — TRAINING MODE</span><span class="hero-note">Сначала подумай. Потом запускай.</span></div>
     </div>
@@ -473,23 +475,28 @@ body[data-theme="ocean"] .mode-choice{background:#09263e;border-color:#285877;co
     <div class="welcome-icon">⌘</div>
     <div class="section-kicker">Самостоятельная симуляция защиты</div>
     <h2>Готов к тренировочному раунду?</h2>
-    <p>Выбери формат защиты. Получишь по одной задаче Easy, Medium и Hard. Условия и данные меняются между попытками; сначала можно проверить команду, затем отправить её на проверку.</p>
+    <p>Выбери один из трёх форматов. В каждом раунде будут задачи Easy, Medium и Hard; состав банка зависит от выбранного режима. Сначала можно выполнить запрос, затем проверить ответ.</p>
     <div class="mode-picker" role="group" aria-label="Формат защиты">
+      <button class="mode-choice" type="button" data-mode="leaks" aria-pressed="false">
+        <span class="mode-number">01 / REAL DEFENSE LEAKS</span><strong>Leaks Only</strong>
+        <small>Только реальные задания с защит и большой банк похожих mongosh-задач той же структуры.</small>
+        <span class="mode-check">✓</span>
+      </button>
       <button class="mode-choice selected" type="button" data-mode="mongodb" aria-pressed="true">
-        <span class="mode-number">01 / MONGODB ONLY</span><strong>Только mongosh</strong>
-        <small>Три задачи по MongoDB и BSON. JSON и PowerShell не используются.</small>
+        <span class="mode-number">02 / MONGODB + LEAKS</span><strong>MongoDB + Leaks</strong>
+        <small>Полный mongosh-банк Assignment 2, реальные сливы и вариации таких заданий.</small>
         <span class="mode-check">✓</span>
       </button>
       <button class="mode-choice" type="button" data-mode="fullstack" aria-pressed="false">
-        <span class="mode-number">02 / FULL STACK</span><strong>JSON + PowerShell + mongosh</strong>
-        <small>JSON / Extended JSON, mongoimport / mongoexport и задача MongoDB.</small>
+        <span class="mode-number">03 / FULL STACK</span><strong>Everything together</strong>
+        <small>Весь Assignment 2: mongosh, сливы, JSON / Extended JSON, PowerShell и Database Tools.</small>
         <span class="mode-check">✓</span>
       </button>
     </div>
-    <p class="mode-description" id="modeDescription">Три задания выполняются только в mongosh: find, $type, Date, Decimal128, inserts и другие BSON-сценарии.</p>
+    <p class="mode-description" id="modeDescription">Полный mongosh-банк Assignment 2 плюс реальные задания с защиты и вариации тех же типов.</p>
     <div class="welcome-grid">
-      <div class="welcome-stat"><b>40+</b><span>вариантов формулировок и запросов</span></div>
-      <div class="welcome-stat"><b>270+</b><span>комбинаций трёхзадачных раундов</span></div>
+      <div class="welcome-stat"><b>3</b><span>отдельных режима подготовки</span></div>
+      <div class="welcome-stat"><b>18+</b><span>заданий и вариаций в leak-банке</span></div>
       <div class="welcome-stat"><b>06:00</b><span>3 задачи · три уровня сложности</span></div>
     </div>
     <button class="btn primary start-btn" id="startBtn">Начать защиту →</button>
@@ -632,6 +639,18 @@ const datasets = {
   {_id:B('objectId','8880a1b2c3d4e5f6a7b80004'),name:'Orynbassarov Tablet Stand',category:'accessories',price:B('decimal','19.99'),inStock:true}
  ]
 };
+const leakBookingDocs = [
+ {_id:B('objectId','7770a1b2c3d4e5f6a7b81001'),name:'Alibek',guest:'Alibek',total:B('decimal','210.00'),deposit:null,date:'2026-01-01-23:55',status:'confirmed'},
+ {_id:B('objectId','7770a1b2c3d4e5f6a7b81002'),name:'Aruzhan',guest:'Aruzhan',total:B('decimal','185.50'),deposit:B('decimal','50.00'),date:'2026-01-01-09:15',status:'confirmed'},
+ {_id:B('objectId','7770a1b2c3d4e5f6a7b81003'),name:'Daniyar',guest:'Daniyar',total:B('decimal','320.00'),deposit:null,date:'2026-01-01-00:00',status:'pending'},
+ {_id:B('objectId','7770a1b2c3d4e5f6a7b81004'),name:'Mira',guest:'Mira',total:B('decimal','99.99'),deposit:null,date:'2026-01-02-00:00',status:'pending'},
+ {_id:B('objectId','7770a1b2c3d4e5f6a7b81005'),name:'Ayan',guest:'Ayan',total:B('decimal','450.00'),date:'2026-01-01-18:30',status:'confirmed'},
+ {_id:B('objectId','7770a1b2c3d4e5f6a7b81006'),name:'Dana',guest:'Dana',total:B('decimal','155.00'),deposit:B('decimal','40.00'),date:'2025-12-31-23:59',status:'cancelled'},
+ {_id:B('objectId','7770a1b2c3d4e5f6a7b81007'),name:'Samat',guest:'Samat',total:B('decimal','275.00'),deposit:null,status:'confirmed'},
+ {_id:B('objectId','7770a1b2c3d4e5f6a7b81008'),name:'Aigerim',guest:'Aigerim',total:B('decimal','610.00'),deposit:B('decimal','100.00'),date:'2026-01-01-12:10',status:'confirmed'},
+ {_id:B('objectId','7770a1b2c3d4e5f6a7b81009'),name:'Nurai',guest:'Nurai',total:B('decimal','88.00'),date:null,status:'pending'}
+];
+
 // The instructor dataset has 30 products. The local sample uses 30 deterministic
 // practice documents with the same Extended JSON/BSON field types and value patterns.
 if (datasets.products.length < 30) {
@@ -671,7 +690,7 @@ function setPath(o,path,v){const p=path.split('.');let c=o;for(let i=0;i<p.lengt
 function unsetPath(o,path){const p=path.split('.');let c=o;for(let i=0;i<p.length-1;i++){if(!c||typeof c!=='object')return;c=c[p[i]];}if(c&&typeof c==='object')delete c[p[p.length-1]];}
 function comparable(v){if(isB(v,'date'))return dateVal(v);if(isB(v,'decimal')||isB(v,'int')||isB(v,'long'))return numericVal(v);return v;}
 function compare(a,b,op){const aa=comparable(a),bb=comparable(b);if(op==='$eq')return stable(a)===stable(b);if(op==='$ne')return stable(a)!==stable(b);if(op==='$gt')return aa>bb;if(op==='$gte')return aa>=bb;if(op==='$lt')return aa<bb;if(op==='$lte')return aa<=bb;return false;}
-function typeMatch(actual,alias){const map={objectId:'objectId',string:'string',int:'int',long:'long',double:'double',decimal:'decimal',bool:'bool',boolean:'bool',date:'date',null:'null',array:'array',object:'object',number:'number'};const t=bsonType(actual);return alias==='number'?['int','long','double','decimal'].includes(t):t===(map[alias]||alias);}
+function typeMatch(actual,alias){const map={objectId:'objectId',string:'string',int:'int',long:'long',double:'double',decimal:'decimal',bool:'bool',boolean:'bool',date:'date',null:'null',array:'array',object:'object',number:'number'};const codes={1:'double',2:'string',3:'object',4:'array',7:'objectId',8:'bool',9:'date',10:'null',16:'int',18:'long',19:'decimal'};const normalized=typeof alias==='number'?(codes[alias]||'unknown'):(map[alias]||alias);const t=bsonType(actual);return normalized==='number'?['int','long','double','decimal'].includes(t):t===normalized;}
 function condMatch(actual,exists,condition){if(condition&&typeof condition==='object'&&!Array.isArray(condition)&&!condition.__bsonType){const keys=Object.keys(condition);if(keys.some(k=>k.startsWith('$'))){return keys.every(op=>{const e=condition[op];if(op==='$exists')return exists===Boolean(e);if(op==='$type')return exists&&typeMatch(actual,e);if(op==='$ne')return !exists||compare(actual,e,'$ne');if(op==='$in')return exists&&Array.isArray(e)&&e.some(x=>stable(x)===stable(actual));if(op==='$nin')return !exists||(Array.isArray(e)&&!e.some(x=>stable(x)===stable(actual)));if(!exists)return false;if(['$gt','$gte','$lt','$lte','$eq'].includes(op)){if((bsonType(actual)==='date')!==(bsonType(e)==='date'))return false;return compare(actual,e,op);}throw Error(`Оператор ${op} пока не поддерживается.`);});}return exists&&stable(actual)===stable(condition);}return exists&&stable(actual)===stable(condition);}
 function matches(doc,filter){if(!filter||typeof filter!=='object'||Array.isArray(filter))throw Error('Filter должен быть объектом.');return Object.keys(filter).every(k=>{const v=filter[k];if(k==='$and')return Array.isArray(v)&&v.every(f=>matches(doc,f));if(k==='$or')return Array.isArray(v)&&v.some(f=>matches(doc,f));if(k==='$nor')return Array.isArray(v)&&!v.some(f=>matches(doc,f));const f=getPath(doc,k);return condMatch(f.value,f.exists,v);});}
 function project(doc,p){const inc=Object.entries(p).filter(([k,v])=>v===1||v===true).map(([k])=>k),exc=Object.entries(p).filter(([k,v])=>v===0||v===false).map(([k])=>k);if(inc.length&&exc.some(k=>k!=='_id'))throw Error('Нельзя смешивать включение и исключение в projection, кроме _id.');if(inc.length){const out={};if(p._id!==0&&doc._id!==undefined)out._id=clone(doc._id);inc.forEach(k=>{const f=getPath(doc,k);if(f.exists)setPath(out,k,f.value);});return out;}const out=clone(doc);exc.forEach(k=>unsetPath(out,k));return out;}
@@ -746,6 +765,36 @@ function buildMongoPools(collection,docs){const easy=[],medium=[],hard=[];
  [easy,medium,hard].flat().forEach(t=>{if(!t.collection)t.collection=collection;});
  return {easy,medium,hard};
 }
+function buildLeakPools(){
+ const easy=[],medium=[],hard=[],docs=clone(leakBookingDocs);
+ const leakMeta={collection:'bookings',baseDocs:docs,source:'real-defense-leak'};
+ const add=(arr,t)=>arr.push(t);
+ // EASY — missing field, BSON null, Decimal128: exact leaked patterns + structural variants.
+ add(easy,taskObject('easy','REAL LEAK · Missing date field','Найди документы, у которых поле `date` отсутствует полностью. Документы, где `date: null`, не должны попасть в результат.','db.bookings.find({ date: { $exists: false } })','read','`$exists: false` проверяет отсутствие ключа. `null` — существующее поле.', 'mongosh',{...leakMeta}));
+ add(easy,taskObject('easy','REAL LEAK · BSON null type','Посчитай документы, где поле `deposit` имеет именно BSON-тип Null. Используй `$type`.','db.bookings.countDocuments({ deposit: { $type: "null" } })','read','`$type: "null"` не равно поиску отсутствующего поля.', 'mongosh',{...leakMeta}));
+ add(easy,taskObject('easy','REAL LEAK · Decimal128 insert','Добавь бронирование: guest = `Alibek`, total = `210.00`. Сумма должна быть сохранена как Decimal128.','db.bookings.insertOne({ guest: "Alibek", total: NumberDecimal("210.00") })','write','Для точной денежной суммы используй `NumberDecimal("...")`, а не обычное число.', 'mongosh',{...leakMeta}));
+ add(easy,taskObject('easy','Variant · Find missing date','Выведи все документы, в которых нет поля `date`. Покажи только `name` и исключи `_id`.','db.bookings.find({ date: { $exists: false } }, { _id: 0, name: 1 })','read','Filter проверяет отсутствие поля, projection оставляет только нужное имя.', 'mongosh',{...leakMeta}));
+ add(easy,taskObject('easy','Variant · BSON Null by numeric code','Посчитай документы, где `deposit` имеет BSON type code `10` (Null).','db.bookings.countDocuments({ deposit: { $type: 10 } })','read','Числовой BSON type code 10 соответствует Null.', 'mongosh',{...leakMeta}));
+ add(easy,taskObject('easy','Variant · Decimal128 field count','Посчитай, сколько документов имеют поле `total` типа Decimal128.','db.bookings.countDocuments({ total: { $type: "decimal" } })','read','`$type: "decimal"` проверяет тип хранения значения, а не просто его числовой вид.', 'mongosh',{...leakMeta}));
+
+ // MEDIUM — string dates, arbitrary time on January 1, and projection.
+ add(medium,taskObject('medium','REAL LEAK · January 1 string dates','Найди все документы, у которых дата — 1 января 2026 года в любое время. Значения `date` хранятся строками вида `2026-01-01-23:55`. Выведи только `date` и `name`, без `_id`.','db.bookings.find({ date: { $gte: "2026-01-01-00:00", $lt: "2026-01-02-00:00" } }, { _id: 0, date: 1, name: 1 })','read','Строки в формате `YYYY-MM-DD-HH:mm` можно сравнить лексикографически: включи начало 1 января и исключи начало 2 января.', 'mongosh',{...leakMeta}));
+ add(medium,taskObject('medium','REAL LEAK · Find documents without date','Найди документы, у которых поле `date` отсутствует вообще. Выведи только `_id` и `name`.','db.bookings.find({ date: { $exists: false } }, { _id: 1, name: 1 })','read','`$exists: false` плюс второй аргумент `find()` для projection.', 'mongosh',{...leakMeta}));
+ add(medium,taskObject('medium','Variant · Count January 1 string dates','Посчитай документы за 1 января 2026 года независимо от времени. Поле `date` является строкой формата `YYYY-MM-DD-HH:mm`.','db.bookings.countDocuments({ date: { $gte: "2026-01-01-00:00", $lt: "2026-01-02-00:00" } })','read','Используй строковые границы одного дня; верхняя граница — начало следующего дня.', 'mongosh',{...leakMeta}));
+ add(medium,taskObject('medium','Variant · Date exists vs null','Найди документы, где поле `date` существует и равно BSON Null. Покажи только `name` и `date`.','db.bookings.find({ date: { $exists: true, $type: "null" } }, { _id: 0, name: 1, date: 1 })','read','Комбинация `$exists: true` и `$type: "null"` отделяет явный Null от отсутствующего поля.', 'mongosh',{...leakMeta}));
+ add(medium,taskObject('medium','Variant · January date with explicit string type','Найди бронирования за 1 января 2026 года. Условие должно также проверить, что `date` — строка. Выведи только `date` и `name`.','db.bookings.find({ date: { $type: "string", $gte: "2026-01-01-00:00", $lt: "2026-01-02-00:00" } }, { _id: 0, date: 1, name: 1 })','read','Фильтр сочетает BSON type string с границами даты и projection.', 'mongosh',{...leakMeta}));
+ add(medium,taskObject('medium','Variant · Find missing optional field','Найди документы, где поле `deposit` отсутствует полностью. Выведи только `name` и `deposit`.','db.bookings.find({ deposit: { $exists: false } }, { _id: 0, name: 1, deposit: 1 })','read','Это структурно та же задача на `$exists: false`, но для другого поля.', 'mongosh',{...leakMeta}));
+
+ // HARD — insertMany of three _id-only documents, plus combined leak-shaped queries.
+ add(hard,taskObject('hard','REAL LEAK · Insert three documents with only _id','Вставь ровно три документа в коллекцию `bookings`. В каждом документе должно быть только одно поле — `_id`. Используй три уникальных ObjectId.','db.bookings.insertMany([{ _id: ObjectId("6770a1b2c3d4e5f6a7b81001") }, { _id: ObjectId("6770a1b2c3d4e5f6a7b81002") }, { _id: ObjectId("6770a1b2c3d4e5f6a7b81003") }])','write','В каждом объекте только `_id`; три значения должны быть уникальными и корректными ObjectId.', 'mongosh',{...leakMeta}));
+ add(hard,taskObject('hard','Variant · Insert three string-id-only documents','Добавь через `insertMany()` три документа, содержащих только `_id`. На этот раз `_id` должны быть строками `leak-301`, `leak-302`, `leak-303`.','db.bookings.insertMany([{ _id: "leak-301" }, { _id: "leak-302" }, { _id: "leak-303" }])','write','Не добавляй `name`, `date` или другие поля. Каждый документ состоит только из `_id`.', 'mongosh',{...leakMeta}));
+ add(hard,taskObject('hard','Variant · Insert three generated ObjectIds','Вставь три документа через `insertMany()`. Каждый документ должен содержать только `_id`, а значение `_id` должно быть автоматически сгенерировано MongoDB.','db.bookings.insertMany([{}, {}, {}])','write','Если `_id` не указан, MongoDB генерирует ObjectId автоматически. В теле документов не должно быть других полей.', 'mongosh',{...leakMeta}));
+ add(hard,taskObject('hard','Variant · January 1 string date with null exclusion','Найди бронирования за 1 января 2026 года, дата которых сохранена строкой, и исключи документы с `deposit: null`. Выведи только `date` и `name`.','db.bookings.find({ date: { $type: "string", $gte: "2026-01-01-00:00", $lt: "2026-01-02-00:00" }, deposit: { $exists: true, $ne: null } }, { _id: 0, date: 1, name: 1 })','read','Два условия верхнего уровня соединяются через AND. Не путай поле отсутствующее с явным null.', 'mongosh',{...leakMeta}));
+ add(hard,taskObject('hard','Variant · Missing date and BSON-null distinction','Найди все документы, у которых поле `date` отсутствует, и выведи `name` и `status`. Не включай документы с `date: null`.','db.bookings.find({ date: { $exists: false } }, { _id: 0, name: 1, status: 1 })','read','Главное условие — отсутствие поля, а не равенство null.', 'mongosh',{...leakMeta}));
+ add(hard,taskObject('hard','Variant · Decimal128 insert with custom guest','Добавь бронирование для гостя `Dana` с суммой `145.70`. Значение `total` должно быть Decimal128.','db.bookings.insertOne({ guest: "Dana", total: NumberDecimal("145.70") })','write','Сохрани точность и scale значения через NumberDecimal.', 'mongosh',{...leakMeta}));
+ return {easy,medium,hard};
+}
+
 function jsonEasyPool(){
  const fixed=[
   {sku:'SKU-2001',name:'Student Laptop',price:499.90,inStock:true,tags:['student','office']},
@@ -773,23 +822,71 @@ function powershellPool(){return [
 function chooseTask(pool){return rand(pool);}
 const recent=new Set();
 function prepareMongoTask(t,docs,collection,i){const e=executeQuery(t.solution,docs,collection);t.expectedResult=e.result;t.expectedData=e.dataAfter;t.number=i+1;return t;}
-function generateAttempt(){let mode=state.mode||'mongodb',collection,baseDocs,pools,tasks;
- if(mode==='fullstack'){
-  collection='products';baseDocs=randomizedDataset('products');const dbPools=buildMongoPools('products',baseDocs);const hardPool=[...dbPools.hard];
-  tasks=[chooseTask(jsonEasyPool()),chooseTask(powershellPool()),chooseTask(hardPool)];
+function generateAttempt(){
+ let mode=state.mode||'mongodb',collection,baseDocs,tasks,pools;
+ const baseCollections=['products','bookings','types_demo','my_products'];
+ const leakPools=buildLeakPools();
+ if(mode==='leaks'){
+  collection='bookings';baseDocs=shuffle(clone(leakBookingDocs));
+  const lp=buildLeakPools();
+  tasks=[chooseTask(lp.easy),chooseTask(lp.medium),chooseTask(lp.hard)];
+ }else if(mode==='fullstack'){
+  collection='products';baseDocs=randomizedDataset('products');
+  const allMongo={easy:[],medium:[],hard:[]};
+  baseCollections.forEach(name=>{
+   const data=name==='products'?baseDocs:randomizedDataset(name);
+   const bank=buildMongoPools(name,data);
+   allMongo.easy.push(...bank.easy);allMongo.medium.push(...bank.medium);allMongo.hard.push(...bank.hard);
+  });
+  tasks=[
+   chooseTask([...jsonEasyPool(),...allMongo.easy,...leakPools.easy]),
+   chooseTask([...powershellPool(),...allMongo.medium,...leakPools.medium]),
+   chooseTask([...allMongo.hard,...leakPools.hard])
+  ];
  }else{
-  collection=rand(Object.keys(datasets));baseDocs=randomizedDataset(collection);pools=buildMongoPools(collection,baseDocs);tasks=[chooseTask(pools.easy),chooseTask(pools.medium),chooseTask(pools.hard)];
+  collection=rand(baseCollections);baseDocs=randomizedDataset(collection);
+  pools=buildMongoPools(collection,baseDocs);
+  // Each mixed mongosh round contains at least one leak-shaped task, while the other
+  // two slots draw from the full Assignment 2 mongosh bank and the leak variations.
+  const leakLevel=rand(['easy','medium','hard']);
+  tasks=[
+   chooseTask(leakLevel==='easy'?leakPools.easy:[...pools.easy,...leakPools.easy]),
+   chooseTask(leakLevel==='medium'?leakPools.medium:[...pools.medium,...leakPools.medium]),
+   chooseTask(leakLevel==='hard'?leakPools.hard:[...pools.hard,...leakPools.hard])
+  ];
  }
- const signature=mode+'|'+collection+'|'+tasks.map(t=>t.solution).join('|');if(recent.has(signature)&&mode==='mongodb'){}recent.add(signature);if(recent.size>120)recent.clear();
- tasks.forEach((t,i)=>{t.number=i+1;if(t.runtime==='mongosh'){const c=t.collection||collection;const docs=c!==collection?clone(datasets[c]||t.baseDocs||[]):baseDocs;if(c!==collection){t.collection=c;t.baseDocs=clone(docs);}try{const x=executeQuery(t.solution,docs,c);t.expectedResult=x.result;t.expectedData=x.dataAfter;}catch(err){if(t.expectedError&&err.message.includes(t.expectedError)){t.expectedResult={expectedError:t.expectedError};t.expectedData=clone(docs);}else throw err;}}});
- const poolMeta={easy:mode==='fullstack'?jsonEasyPool().length:buildMongoPools(collection,baseDocs).easy.length,medium:mode==='fullstack'?powershellPool().length:buildMongoPools(collection,baseDocs).medium.length,hard:mode==='fullstack'?buildMongoPools('products',baseDocs).hard.length:buildMongoPools(collection,baseDocs).hard.length};poolMeta.total=poolMeta.easy+poolMeta.medium+poolMeta.hard;return {collection,baseDocs,tasks,mode,poolMeta,combinations:mode==='fullstack'?jsonEasyPool().length*powershellPool().length*buildMongoPools('products',baseDocs).hard.length:buildMongoPools(collection,baseDocs).easy.length*buildMongoPools(collection,baseDocs).medium.length*buildMongoPools(collection,baseDocs).hard.length};
+ const signature=mode+'|'+collection+'|'+tasks.map(t=>t.solution).join('|');recent.add(signature);if(recent.size>120)recent.clear();
+ tasks.forEach((t,i)=>{
+  t.number=i+1;
+  if(t.runtime==='mongosh'){
+   const c=t.collection||collection;
+   const docs=t.baseDocs?clone(t.baseDocs):(c!==collection?clone(datasets[c]||[]):baseDocs);
+   if(c!==collection||t.baseDocs){t.collection=c;t.baseDocs=clone(docs);}
+   try{const x=executeQuery(t.solution,docs,c);t.expectedResult=x.result;t.expectedData=x.dataAfter;}
+   catch(err){if(t.expectedError&&err.message.includes(t.expectedError)){t.expectedResult={expectedError:t.expectedError};t.expectedData=clone(docs);}else throw err;}
+  }
+ });
+ const lp=buildLeakPools();
+ let poolMeta;
+ if(mode==='leaks'){
+  poolMeta={easy:lp.easy.length,medium:lp.medium.length,hard:lp.hard.length};
+ }else if(mode==='fullstack'){
+  const allMongo={easy:0,medium:0,hard:0};
+  baseCollections.forEach(name=>{const bank=buildMongoPools(name,datasets[name]);allMongo.easy+=bank.easy.length;allMongo.medium+=bank.medium.length;allMongo.hard+=bank.hard.length;});
+  poolMeta={easy:jsonEasyPool().length+allMongo.easy+lp.easy.length,medium:powershellPool().length+allMongo.medium+lp.medium.length,hard:allMongo.hard+lp.hard.length};
+ }else{
+  poolMeta={easy:pools.easy.length+lp.easy.length,medium:pools.medium.length+lp.medium.length,hard:pools.hard.length+lp.hard.length};
+ }
+ poolMeta.total=poolMeta.easy+poolMeta.medium+poolMeta.hard;
+ const combinations=poolMeta.easy*poolMeta.medium*poolMeta.hard;
+ return {collection,baseDocs,tasks,mode,poolMeta,combinations};
 }
 let state={mode:'mongodb',collection:null,baseDocs:[],tasks:[],poolMeta:null,startAt:0,seconds:360,timerHandle:null,checked:new Map(),executions:new Map(),finished:false,score:0};
 const levelInfo={easy:{label:'EASY',points:1,title:'базовая задача · ~1 мин'},medium:{label:'MEDIUM',points:2,title:'составная задача · ~1–2 мин'},hard:{label:'HARD',points:3,title:'сложный сценарий · ~2 мин'}};
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('show'),2200);}
-function renderTask(t){const info=levelInfo[t.level],runtime=t.runtime||'mongosh';const envLabel={mongosh:'MONGOSH · COLLECTION QUERY',json:'JSON FILE · STRICT JSON',extended:'EXTENDED JSON · BSON WRAPPERS',powershell:'POWERSHELL · DATABASE TOOLS','json-parse':'JAVASCRIPT · JSON.PARSE'}[runtime];const psExe=t.assignmentTask===12?'mongoexport.exe':'mongoimport.exe';const placeholder=runtime==='mongosh'?`db.${t.collection||state.collection}.find({ ... })`:runtime==='powershell'?`& "C:\\Program Files\\MongoDB\\Tools\\100\\bin\\${psExe}" ...`:runtime==='json'||runtime==='extended'?'Вставь валидный JSON здесь...':runtime==='json-parse'?'JSON.parse(content)':'Введите команду...';const card=document.createElement('article');card.className='task-card';card.id=`task-${t.number}`;card.innerHTML=`<div class="task-head"><div class="task-title-wrap"><div class="task-number">0${t.number}</div><div class="task-name"><strong>${escapeHtml(t.title)}</strong><span>${info.title} · ${info.points} ${info.points===1?'балл':'балла'} · ${envLabel}</span></div></div><span class="difficulty ${t.level}">${info.label}</span></div><div class="task-body"><div class="prompt">${escapeHtml(t.prompt).replace(/(\$[A-Za-z]+|NumberDecimal|NumberInt|NumberLong|ObjectId|ISODate|mongoimport|mongoexport|\$exists|\$type|\$gte|\$lt)/g,'<code>$1</code>')}</div><div class="editor-label"><span>${envLabel} · задача ${t.number}</span><span>${runtime==='mongosh'?'mongosh query':runtime==='powershell'?'PowerShell command':runtime==='json-parse'?'JavaScript JSON.parse':'valid JSON document'}</span></div><textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" data-task="${t.number}" placeholder='${escapeHtml(placeholder)}'></textarea><div class="task-actions"><button class="btn secondary run-btn" data-task="${t.number}">▶ Выполнить</button><button class="btn primary check-btn" data-task="${t.number}">Проверить ответ</button><button class="btn ghost clear-btn" data-task="${t.number}">Очистить</button><span class="status" id="status-${t.number}">Не проверено</span></div><div class="output" id="output-${t.number}"><div class="output-head"><span id="output-label-${t.number}">Результат</span><span class="exec-state" id="exec-state-${t.number}">Готово</span></div><pre id="output-text-${t.number}"></pre><div class="output-foot" id="output-foot-${t.number}"></div></div><div class="feedback" id="feedback-${t.number}"></div></div>`;return card;}
-function renderAttempt(){const meta=collectionMeta[state.collection];$('collectionIcon').textContent=meta.icon;$('collectionName').textContent=state.collection;$('collectionCount').textContent=`${state.baseDocs.length} документов · база shop · ${state.poolMeta.total||'случайные'} вариантов`; $('sampleDoc').textContent=pretty(state.baseDocs[0]);$('allDocs').textContent=pretty(state.baseDocs);$('allData').classList.remove('open');$('toggleData').textContent='＋ Показать все документы';$('mainModeLabel').textContent=state.mode==='fullstack'?'Практическая часть · A2 · FULL TOOLKIT':'Практическая часть · A2 · MONGODB ONLY';$('ruleModeText').textContent=state.mode==='fullstack'?'В раунде есть JSON / Extended JSON, PowerShell и mongosh.':'В раунде используются только mongosh-команды.';const c=$('tasksContainer');c.innerHTML='';state.tasks.forEach(t=>c.appendChild(renderTask(t)));c.querySelectorAll('.run-btn').forEach(b=>b.addEventListener('click',()=>runTask(Number(b.dataset.task),false)));c.querySelectorAll('.check-btn').forEach(b=>b.addEventListener('click',()=>runTask(Number(b.dataset.task),true)));c.querySelectorAll('.clear-btn').forEach(b=>b.addEventListener('click',()=>{const e=c.querySelector(`textarea[data-task="${b.dataset.task}"]`);e.value='';e.focus();}));updateProgress();}
+function renderTask(t){const info=levelInfo[t.level],runtime=t.runtime||'mongosh';const envLabel={mongosh:'MONGOSH · COLLECTION QUERY',json:'JSON FILE · STRICT JSON',extended:'EXTENDED JSON · BSON WRAPPERS',powershell:'POWERSHELL · DATABASE TOOLS','json-parse':'JAVASCRIPT · JSON.PARSE'}[runtime];const psExe=t.assignmentTask===12?'mongoexport.exe':'mongoimport.exe';const placeholder=runtime==='mongosh'?`db.${t.collection||state.collection}.find({ ... })`:runtime==='powershell'?`& "C:\\Program Files\\MongoDB\\Tools\\100\\bin\\${psExe}" ...`:runtime==='json'||runtime==='extended'?'Вставь валидный JSON здесь...':runtime==='json-parse'?'JSON.parse(content)':'Введите команду...';const taskDocs=t.baseDocs||((t.collection&&t.collection!==state.collection)?(datasets[t.collection]||[]):null);const showTaskDocs=!!taskDocs&&((t.source==='real-defense-leak'&&state.mode!=='leaks')||(t.collection&&t.collection!==state.collection));const taskDocsPanel=showTaskDocs?`<details class="task-dataset"><summary>Показать данные этой задачи · ${taskDocs.length} документов · ${escapeHtml(t.collection||state.collection)}</summary><pre>${escapeHtml(pretty(taskDocs))}</pre></details>`:'';const card=document.createElement('article');card.className='task-card';card.id=`task-${t.number}`;card.innerHTML=`<div class="task-head"><div class="task-title-wrap"><div class="task-number">0${t.number}</div><div class="task-name"><strong>${escapeHtml(t.title)}</strong><span>${info.title} · ${info.points} ${info.points===1?'балл':'балла'} · ${envLabel}</span></div></div><span class="difficulty ${t.level}">${info.label}</span></div><div class="task-body"><div class="prompt">${escapeHtml(t.prompt).replace(/(\$[A-Za-z]+|NumberDecimal|NumberInt|NumberLong|ObjectId|ISODate|mongoimport|mongoexport|\$exists|\$type|\$gte|\$lt)/g,'<code>$1</code>')}</div>${taskDocsPanel}<div class="editor-label"><span>${envLabel} · задача ${t.number}</span><span>${runtime==='mongosh'?'mongosh query':runtime==='powershell'?'PowerShell command':runtime==='json-parse'?'JavaScript JSON.parse':'valid JSON document'}</span></div><textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" data-task="${t.number}" placeholder='${escapeHtml(placeholder)}'></textarea><div class="task-actions"><button class="btn secondary run-btn" data-task="${t.number}">▶ Выполнить</button><button class="btn primary check-btn" data-task="${t.number}">Проверить ответ</button><button class="btn ghost clear-btn" data-task="${t.number}">Очистить</button><span class="status" id="status-${t.number}">Не проверено</span></div><div class="output" id="output-${t.number}"><div class="output-head"><span id="output-label-${t.number}">Результат</span><span class="exec-state" id="exec-state-${t.number}">Готово</span></div><pre id="output-text-${t.number}"></pre><div class="output-foot" id="output-foot-${t.number}"></div></div><div class="feedback" id="feedback-${t.number}"></div></div>`;return card;}
+function renderAttempt(){const meta=collectionMeta[state.collection];$('collectionIcon').textContent=meta.icon;$('collectionName').textContent=state.collection;$('collectionCount').textContent=`${state.baseDocs.length} документов · база shop · ${state.poolMeta.total||'случайные'} вариантов`; $('sampleDoc').textContent=pretty(state.baseDocs[0]);$('allDocs').textContent=pretty(state.baseDocs);$('allData').classList.remove('open');$('toggleData').textContent='＋ Показать все документы';$('mainModeLabel').textContent=state.mode==='fullstack'?'Практическая часть · A2 · FULL STACK':state.mode==='leaks'?'Практическая часть · REAL DEFENSE LEAKS':'Практическая часть · MONGODB + LEAKS';$('ruleModeText').textContent=state.mode==='fullstack'?'В раунде есть JSON / Extended JSON, PowerShell, Database Tools и mongosh.':state.mode==='leaks'?'Только реальные задания с защиты и похожие на них варианты. Все ответы — mongosh.':'Полный mongosh-банк Assignment 2 плюс реальные задания с защиты и их вариации.';const c=$('tasksContainer');c.innerHTML='';state.tasks.forEach(t=>c.appendChild(renderTask(t)));c.querySelectorAll('.run-btn').forEach(b=>b.addEventListener('click',()=>runTask(Number(b.dataset.task),false)));c.querySelectorAll('.check-btn').forEach(b=>b.addEventListener('click',()=>runTask(Number(b.dataset.task),true)));c.querySelectorAll('.clear-btn').forEach(b=>b.addEventListener('click',()=>{const e=c.querySelector(`textarea[data-task="${b.dataset.task}"]`);e.value='';e.focus();}));updateProgress();}
 function evaluateTask(task,code){if(task.runtime==='mongosh'){const collection=task.collection||state.collection,docs=task.baseDocs||state.baseDocs;try{const x=executeQuery(code,docs,collection);if(task.expectedError)return{correct:false,result:x.result,dataAfter:x.dataAfter,foot:'Ожидалась ошибка E11000, но команда выполнилась.'};const correct=task.kind==='write'?sameSet(x.dataAfter,task.expectedData):(Array.isArray(task.expectedResult)?sameSet(x.result,task.expectedResult):stable(x.result)===stable(task.expectedResult));return{correct,result:x.result,dataAfter:x.dataAfter,foot:`Коллекция: ${collection} · ${x.parsed.method}${task.kind==='write'?`\nИзменения показаны в preview. Документов после операции: ${x.dataAfter.length}`:''}`};}catch(err){if(task.expectedError&&err.message.includes(task.expectedError))return{correct:true,result:`Error: ${err.message}`,dataAfter:clone(docs),foot:'Ожидаемая ошибка duplicate key была получена.'};throw err;}}
  if(task.runtime==='json-parse'){const correct=/JSON\s*\.\s*parse\s*\(\s*content\s*\)/.test(code);return{correct,result:correct?'SyntaxError: Unexpected token T in JSON at position ...':'JSON.parse(content) was not detected.',dataAfter:[],foot:'Симуляция первой ошибки JSON.parse. После исправления первой ошибки парсер сможет показать следующую.'};}
  if(task.runtime==='json'||task.runtime==='extended'){let parsed;try{parsed=JSON.parse(code);}catch(e){throw Error(`JSON parse error: ${e.message}`);}const correct=stable(parsed)===stable(task.expected);return{correct,result:parsed,dataAfter:task.expected,foot:task.runtime==='extended'?'Валидный JSON с Extended JSON wrappers. Wrappers представлены объектами JSON и будут интерпретированы mongoimport.':'Валидный JSON. Все значения и структуры проверены.'};}
@@ -800,12 +897,12 @@ function updateProgress(){const vals=[...state.checked.values()],count=vals.leng
 function startTimer(){clearInterval(state.timerHandle);state.startAt=Date.now();state.seconds=360;state.finished=false;updateTimer();state.timerHandle=setInterval(()=>{state.seconds=Math.max(0,360-Math.floor((Date.now()-state.startAt)/1000));updateTimer();if(state.seconds<=0)finishAttempt(true);},250);}
 function updateTimer(){const m=Math.floor(state.seconds/60).toString().padStart(2,'0'),s=(state.seconds%60).toString().padStart(2,'0');$('timer').textContent=`${m}:${s}`;const p=$('timerPill');p.classList.toggle('warning',state.seconds<=120&&state.seconds>60);p.classList.toggle('danger',state.seconds<=60);}
 function begin(){clearInterval(state.timerHandle);const g=generateAttempt();state.collection=g.collection;state.baseDocs=g.baseDocs;state.tasks=g.tasks;state.poolMeta=g.poolMeta;state.checked=new Map();state.executions=new Map();state.finished=false;$('welcomeScreen').classList.add('hidden');$('finishScreen').classList.add('hidden');$('practiceScreen').classList.remove('hidden');renderAttempt();startTimer();window.scrollTo({top:0,behavior:'smooth'});}
-function finishAttempt(timeout=false){if(state.finished)return;state.finished=true;clearInterval(state.timerHandle);const score=state.score,checked=[...state.checked.values()],answered=checked.length;$('practiceScreen').classList.add('hidden');$('welcomeScreen').classList.add('hidden');$('finishScreen').classList.remove('hidden');$('finishTitle').textContent=timeout?'Время вышло':'Защита завершена';$('finalScore').textContent=`${score} / 6`;$('finishDetail').textContent=`${state.mode==='fullstack'?'Full Toolkit':'MongoDB-only'} · ${collectionMeta[state.collection].label}: ${answered} из 3 задач проверено. ${timeout?'Попытка завершена по таймеру.':'Ты завершил попытку досрочно.'}`;const list=$('resultList');list.innerHTML='';state.tasks.forEach(t=>{const c=state.checked.get(t.number),row=document.createElement('div');row.className='result-row';row.innerHTML=`<span>${t.number}. ${escapeHtml(t.title)} <small style="color:#8195b1">(${levelInfo[t.level].label} · ${t.runtime})</small></span><span style="color:${c?.correct?'#64dfb2':'#ff9aa6'}">${c?.correct?'+'+levelInfo[t.level].points+' балла':'0 баллов'}</span>`;list.appendChild(row);});}
+function finishAttempt(timeout=false){if(state.finished)return;state.finished=true;clearInterval(state.timerHandle);const score=state.score,checked=[...state.checked.values()],answered=checked.length;$('practiceScreen').classList.add('hidden');$('welcomeScreen').classList.add('hidden');$('finishScreen').classList.remove('hidden');$('finishTitle').textContent=timeout?'Время вышло':'Защита завершена';$('finalScore').textContent=`${score} / 6`;$('finishDetail').textContent=`${state.mode==='fullstack'?'Full Stack':state.mode==='leaks'?'Leaks Only':'MongoDB + Leaks'} · ${collectionMeta[state.collection].label}: ${answered} из 3 задач проверено. ${timeout?'Попытка завершена по таймеру.':'Ты завершил попытку досрочно.'}`;const list=$('resultList');list.innerHTML='';state.tasks.forEach(t=>{const c=state.checked.get(t.number),row=document.createElement('div');row.className='result-row';row.innerHTML=`<span>${t.number}. ${escapeHtml(t.title)} <small style="color:#8195b1">(${levelInfo[t.level].label} · ${t.runtime})</small></span><span style="color:${c?.correct?'#64dfb2':'#ff9aa6'}">${c?.correct?'+'+levelInfo[t.level].points+' балла':'0 баллов'}</span>`;list.appendChild(row);});}
 function reviewTasks(){$('finishScreen').classList.add('hidden');$('practiceScreen').classList.remove('hidden');$('timer').textContent='00:00';document.querySelectorAll('.editor,.run-btn,.check-btn,.clear-btn').forEach(e=>e.disabled=true);$('finishBtn').disabled=true;$('newAttemptBtn').disabled=false;toast('Режим просмотра: ответы доступны, редактирование отключено.');}
-function applyTheme(theme){const selected=theme==='ocean'?'ocean':'midnight';document.body.setAttribute('data-theme',selected);$('themeMidnight').classList.toggle('active',selected==='midnight');$('themeOcean').classList.toggle('active',selected==='ocean');$('themeMidnight').setAttribute('aria-pressed',String(selected==='midnight'));$('themeOcean').setAttribute('aria-pressed',String(selected==='ocean'));try{localStorage.setItem('mongodb-defense-theme-a2',selected);}catch(e){}}
-$('themeMidnight').addEventListener('click',()=>applyTheme('midnight'));$('themeOcean').addEventListener('click',()=>applyTheme('ocean'));try{applyTheme(localStorage.getItem('mongodb-defense-theme-a2')||'midnight');}catch(e){applyTheme('midnight');}
+function applyTheme(theme){const selected=theme==='ocean'?'ocean':'midnight';document.body.setAttribute('data-theme',selected);$('themeMidnight').classList.toggle('active',selected==='midnight');$('themeOcean').classList.toggle('active',selected==='ocean');$('themeMidnight').setAttribute('aria-pressed',String(selected==='midnight'));$('themeOcean').setAttribute('aria-pressed',String(selected==='ocean'));try{localStorage.setItem('mongodb-defense-theme-a2-v21',selected);}catch(e){}}
+$('themeMidnight').addEventListener('click',()=>applyTheme('midnight'));$('themeOcean').addEventListener('click',()=>applyTheme('ocean'));try{applyTheme(localStorage.getItem('mongodb-defense-theme-a2-v21')||'ocean');}catch(e){applyTheme('ocean');}
 $('startBtn').addEventListener('click',begin);$('againBtn').addEventListener('click',begin);$('newAttemptBtn').addEventListener('click',()=>{if(confirm('Начать новую случайную попытку? Текущие ответы будут сброшены.'))begin();});$('finishBtn').addEventListener('click',()=>{if(confirm('Завершить защиту сейчас? Проверенные ответы будут учтены.'))finishAttempt(false);});$('reviewBtn').addEventListener('click',reviewTasks);$('toggleData').addEventListener('click',()=>{const open=$('allData').classList.toggle('open');$('toggleData').textContent=open?'− Скрыть документы':'＋ Показать все документы';});
-document.querySelectorAll('.mode-choice').forEach(btn=>btn.addEventListener('click',()=>{state.mode=btn.dataset.mode;document.querySelectorAll('.mode-choice').forEach(b=>{b.classList.toggle('selected',b===btn);b.setAttribute('aria-pressed',String(b===btn));});$('modeDescription').textContent=state.mode==='mongodb'?'Три задания выполняются только в mongosh: find, $type, Date, Decimal128, inserts и другие BSON-сценарии.':'Смешанная защита: JSON / Extended JSON, PowerShell mongoimport / mongoexport и одна задача mongosh.';}));
+document.querySelectorAll('.mode-choice').forEach(btn=>btn.addEventListener('click',()=>{state.mode=btn.dataset.mode;document.querySelectorAll('.mode-choice').forEach(b=>{b.classList.toggle('selected',b===btn);b.setAttribute('aria-pressed',String(b===btn));});const descriptions={leaks:'Только mongosh: пять реальных типов заданий с защиты и расширенный банк структурно похожих вариантов.',mongodb:'Весь mongosh Assignment 2 по разным коллекциям плюс обязательное присутствие задания из leak-банка в каждом раунде.',fullstack:'Все темы вместе: JSON / Extended JSON, PowerShell, mongoimport / mongoexport, полный mongosh Assignment 2 и задания из реальных сливов.'};$('modeDescription').textContent=descriptions[state.mode];}));
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&e.target.matches('.editor')){runTask(Number(e.target.dataset.task),false);}});
 })();
 
